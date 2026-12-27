@@ -48,8 +48,8 @@ Made for FL Studio, and for other Windows programs that load VST3. No account, n
 ## Neon Crypt
 
 <p>
-  <img src="images/cathedral.png" alt="Cathedral, the reverb" width="49.5%">
-  <img src="images/wraith.png" alt="Wraith, the echo" width="49.5%">
+  <img src="images/cathedral.png" alt="Cathedral, the reverb" width="48%">
+  <img src="images/wraith.png" alt="Wraith, the echo" width="48%">
 </p>
 
 - **For the mix and master:** Sigil (EQ), Clarion (clarity), Hydra (multiband), Covenant (bus compressor), Aegis (limiter), Serpent (de-esser)
