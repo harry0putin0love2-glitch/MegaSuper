@@ -4,7 +4,8 @@ permissions: { contents: write }
 concurrency: { group: mac, cancel-in-progress: true }
 jobs:
   mac:
-    runs-on: macos-15
+    strategy: { fail-fast: false, matrix: { os: [macos-15-intel, macos-14] } }
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
@@ -24,5 +25,5 @@ jobs:
         if: always()
         run: |
           mkdir -p keep; cp -R results keep/ || true; [ -d out ] && (cd out && zip -qry ../keep/MegaSuper.for.Mac.zip .) || true
-          cd keep; git init -qb mac-results; git add -A; git -c user.name=MegaSuper -c user.email=megasuper@users.noreply.github.com commit -qm "Mac build results"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" mac-results
+          cd keep; git init -qb results-${{ matrix.os }}; git add -A; git -c user.name=MegaSuper -c user.email=megasuper@users.noreply.github.com commit -qm "Mac build results"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" results-${{ matrix.os }}
