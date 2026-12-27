@@ -1,0 +1,83 @@
+THE PEOPLE INSIDE
+
+The synthesizer voices, effects, sounds, songs and artwork were made for this
+project. The recorded instruments were played and recorded by the people below,
+who gave their work to everyone. Each recording was trimmed, tuned, cleaned,
+levelled and, where needed, looped or joined into phrases for these plugins.
+
+PLEASE KEEP THESE NAMES
+These licences ask you to name the maker if you share the plugins, and if you
+release something made with these sounds.
+
+- Choirs: derived from VocalSet (Wilkins, Seetharaman, Wahl, Pardo, 2018), built as
+  a choir by thepok (epic-choir). CC BY 4.0. https://doi.org/10.5281/zenodo.1442513
+- Electric Piano: jRhodes3d by Jeff Learman. CC BY 4.0
+- Concert Grand: Salamander Grand Piano by Alexander Holm. CC BY 3.0
+  https://archive.org/details/SalamanderGrandPianoV3
+- Reed Electric, Reed Pianet, 80s Electric Grand: Greg Sullivan. CC BY 3.0
+  http://www.sullivang.net
+- Soprano Sax, Baritone Sax, Bright Tenor Sax: MTG Solo Saxophones, Music Technology
+  Group, Universitat Pompeu Fabra. CC BY 4.0. https://freesound.org/people/MTG
+- Metal Kit: MuldjordKit by Lars Muldjord and DrumGizmo. CC BY 4.0
+  https://drumgizmo.org
+- Hurdy-Gurdy and Hurdy-Gurdy Drone: SIMPK_01_HurdyGurdy v1.0, (c) SIMPK 2022, Staatliches
+  Institut fuer Musikforschung, Musikinstrumentenmuseum Berlin. Instrument by Georges
+  Louvet, Paris, 1733. Played by Silke Reichmann de Salas, recorded by Michael Horn.
+  CC BY 4.0. https://www.simpk.de
+- Hammered Dulcimer: "Multi-sampled Hammered Dulcimer" by iternetcone, 2016. CC BY 4.0.
+  The strikes were separated and the ring of the strings was extended.
+  https://freesound.org/people/iternetcone/packs/19445/
+- Voices in Soul Thief:
+  Lady With a Book is Heather Barnett reading Sense and Sensibility, and The Tale of
+  Perceval is Anders Lankford reading The Age of Chivalry, both for LibriVox. Taken from
+  LibriSpeech (Panayotov, Chen, Povey, Khudanpur, 2015). CC BY 4.0.
+  https://www.openslr.org/12
+  Sax at Blue Hour is built from MTG Solo Saxophones, see above.
+  Speaking Machine and Old Machine use the voices of Flite, (c) Carnegie Mellon University.
+  http://cmuflite.org
+
+A line you can copy:
+  "Uses recordings by VocalSet / thepok, Jeff Learman, Alexander Holm, Greg Sullivan,
+   MTG-UPF, DrumGizmo, SIMPK Berlin and iternetcone (CC BY)."
+You only need the ones you actually used.
+
+THANK YOU ALL THE SAME
+These gave their recordings away with no conditions (CC0, public domain, Unlicense).
+
+- Versilian Studios and contributors: VSCO 2 Community Edition and the Versilian
+  Community Sample Library (orchestra, organs, harps, bells, early instruments)
+- Kamila Borowiak: solo cello, for Karoryfer Samples and bigcat
+- D. Smolken and Karoryfer Samples: double basses, Black And Green Guitars, Shinyguitar,
+  Emilyguitar, Growlybass, Horse Pulse, String Cyborgs, Weresax, Caveman Cosmonaut,
+  Merry Orks, Scary Piano, Squidpipes, Cowsynth, Gogodze Phu Vol II, Swirly Drums,
+  and the solo voice, which is also Nameless Girl, Mourner and Lost Cosmonaut
+  in Soul Thief
+- Ludwik Zamenhof: recorded the 1958 double bass
+- Jakub Lewicki: war tuba
+- Austin McMahon: studio drums, recorded at Virtuosity Musical Instruments, Boston
+- itsclipping: guitar banjo
+- Gilles Sadowski: bagpipe, designed by Rémy Dubois and built by Olle Geris
+- Mar, Roberto and the FreePats project: hang, classical and electric guitars
+- Piotr Barcz: a Francis Bacon player piano
+- Mateusz Dąbrowski: ukulele
+- Xavimart (Javier): world percussion
+- Elf of Happy and Love: synth goblins
+- University of Iowa: the piano behind Scary Piano
+- The sfzinstruments community, and kinwie for mapping so much of it: Cithara Barbarica,
+  AliExpress Erhu, Hungarian Zither, Osiris Piano, Body Percussion
+- Jeff Learman: steel drum
+- Chris Gabriele, US National Park Service: the humpback whale of Glacier Bay
+
+CODE AND LETTERS
+- Plugin framework: DPF by Filipe Coelho and DISTRHO (ISC). Windows: pugl by David
+  Robillard (ISC). Drawing: NanoVG by Mikko Mononen (zlib).
+- Sound files: dr_wav, dr_mp3 and dr_flac by David Reid, stb_vorbis by Sean Barrett
+  (public domain)
+- Typefaces: Michroma by Vernon Adams, Space Grotesk by Florian Karsten, DM Mono by
+  Colophon Foundry (SIL Open Font License 1.1)
+
+VST is a trademark of Steinberg Media Technologies GmbH. All other product names belong
+to their owners. Megasynth, Soul Thief and Neon Crypt are independent work and are not connected to
+or endorsed by any of them.
+
+Licence texts are in the Licences folder.
