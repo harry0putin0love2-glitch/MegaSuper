@@ -1,0 +1,27 @@
+name: Mac
+on: { push: { branches: [mac-build] } }
+permissions: { contents: write }
+jobs:
+  mac:
+    runs-on: macos-15
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: mkdir -p results; bash mac/build.sh > results/build.txt 2>&1 || { tail -60 results/build.txt; exit 1; }
+      - name: Fetch the sound library from the release
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          mkdir -p "$HOME/Downloads/big"; cd "$HOME/Downloads/big"
+          gh release download v1.6 -R "$GITHUB_REPOSITORY" -p "MegaSuper*.zip"
+          unzip -q *.zip; rm -f *.zip; df -h / | tail -1
+      - name: Install
+        run: bash "out/MegaSuper for Mac/install.sh" | tee results/install.txt
+      - name: Apple's own plugin test, then open and play each one
+        run: set -o pipefail; bash mac/test.sh 2>&1 | tee results/test.txt
+      - name: Keep the results
+        if: always()
+        run: |
+          mkdir -p keep; cp -R results keep/ || true; [ -d out ] && (cd out && zip -qry ../keep/MegaSuper.for.Mac.zip .) || true
+          cd keep; git init -qb mac-results; git add -A; git -c user.name=MegaSuper -c user.email=megasuper@users.noreply.github.com commit -qm "Mac build results"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" mac-results

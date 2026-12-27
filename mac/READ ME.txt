@@ -1,0 +1,9 @@
+MEGASUPER FOR MAC
+Audio Units for Logic Pro and GarageBand, and VST3 for everything else. Apple chips and Intel, macOS 11 or later.
+
+1. Download the big Windows ZIP from the same page too (it holds the sounds, about 1.1 GB). Unzip both in Downloads.
+2. Open Terminal, type   bash   and a space, drag install.sh into the window, press Enter.
+3. Open Logic Pro. The first time it checks new plugins by itself.
+
+Why Terminal? The plugins are free and not signed with a paid Apple certificate, so macOS would
+block them. The script only copies files and removes that block from these plugins. You can read it first.
