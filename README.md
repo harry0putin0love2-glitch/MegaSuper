@@ -2,21 +2,31 @@
   <img src="images/banner.jpg" alt="MegaSuper: one huge synth, a voice thief and 12 effects. Free." width="100%">
 </p>
 
-<h3 align="center">Free VST3 plugins for Windows. Made for FL Studio, and they work in other programs that load VST3 too.</h3>
-
 <p align="center">
-  <a href="https://github.com/harry0putin0love2-glitch/MegaSuper/releases/latest"><img src="https://img.shields.io/badge/Download_MegaSuper-free,_1.2_GB-ff2e88?style=for-the-badge&labelColor=0b0913" alt="Download MegaSuper"></a>
+  <a href="https://github.com/harry0putin0love2-glitch/MegaSuper/releases/latest"><img src="images/download-windows.png" alt="Download for Windows, free, 1.2 GB" width="340"></a>
+  <a href="#mac"><img src="images/mac-status.png" alt="Mac: not out yet, a Logic Pro version is in the works" width="340"></a>
 </p>
 
-<p align="center">No account. No trial. No network code.</p>
+<p align="center">On the download page, pick <b>MegaSuper</b> (the ZIP). Skip "Source code", there are no plugins in that one.</p>
 
-## What you get
+<p align="center">
+  <a href="#install"><b>Install</b></a> &nbsp;·&nbsp;
+  <a href="#mac"><b>Mac</b></a> &nbsp;·&nbsp;
+  <a href="#megasynth"><b>Megasynth</b></a> &nbsp;·&nbsp;
+  <a href="#soul-thief"><b>Soul Thief</b></a> &nbsp;·&nbsp;
+  <a href="#neon-crypt"><b>Neon Crypt</b></a> &nbsp;·&nbsp;
+  <a href="#help"><b>Help</b></a>
+</p>
 
-| | |
+## Free plugins for your music
+
+Made for FL Studio, and for other Windows programs that load VST3. No account, no trial, no network code.
+
+| Plugin | What it is |
 |---|---|
-| **Megasynth** | A big synthesizer: 1289 sounds and 191 instruments, from dark fantasy to synthwave |
-| **Soul Thief** | Catch a voice, fix its notes, then play it from your keyboard |
-| **Neon Crypt** | 12 effects for mixing and mastering |
+| **[Megasynth](#megasynth)** | A big synthesizer: 1289 sounds and 191 instruments, from dark fantasy to synthwave |
+| **[Soul Thief](#soul-thief)** | Catch a voice, fix its notes, then play it from your keyboard |
+| **[Neon Crypt](#neon-crypt)** | 12 effects for mixing and mastering |
 
 ## Megasynth
 
@@ -42,23 +52,27 @@
   <img src="images/wraith.png" alt="Wraith, the echo" width="49.5%">
 </p>
 
-| Effect | What it does | Effect | What it does |
-|---|---|---|---|
-| **Sigil** | EQ | **Wraith** | Echo |
-| **Clarion** | Clarity | **Cathedral** | Reverb |
-| **Hydra** | Multiband | **Relic** | Retro colour |
-| **Covenant** | Bus compressor | **Forge** | Saturator |
-| **Aegis** | Limiter | **Moongate** | Filter |
-| **Serpent** | De-esser | **Siren** | Pitch tuning |
+- **For the mix and master:** Sigil (EQ), Clarion (clarity), Hydra (multiband), Covenant (bus compressor), Aegis (limiter), Serpent (de-esser)
+- **For colour and space:** Wraith (echo), Cathedral (reverb), Relic (retro colour), Forge (saturator), Moongate (filter), Siren (pitch tuning)
 
 ## Install
 
-1. [Download the ZIP](https://github.com/harry0putin0love2-glitch/MegaSuper/releases/latest) and unzip all of it.
+You need 64-bit Windows. Have about 4 GB free while you install. Afterwards you can delete the ZIP and the unzipped folder, and it takes up 1.2 GB.
+
+1. [Download the MegaSuper ZIP](https://github.com/harry0putin0love2-glitch/MegaSuper/releases/latest) and unzip all of it.
 2. Close your music program.
 3. Double-click **Install everything** and say yes when Windows asks.
 4. Open your music program and scan for plugins. In FL Studio: **Options > Manage plugins > Find installed plugins**.
 
 To update, do the same again. Your own saved sounds stay where they are.
+
+## Mac
+
+**There is no Mac download yet.** A version for Logic Pro is being made. When it is ready, it will be on the [download page](https://github.com/harry0putin0love2-glitch/MegaSuper/releases/latest), next to the Windows one.
+
+Want to know when it's out? At the top of this page, press **Watch**, then **Custom**, then **Releases**. GitHub will tell you.
+
+## Help
 
 <details>
 <summary><b>Windows says it doesn't know the publisher</b></summary>
@@ -70,12 +84,6 @@ That is normal for free plugins without a paid certificate. Only download MegaSu
 <summary><b>Megasynth says that recordings are missing</b></summary>
 <br>
 Unzip the whole download first and keep the folders together, then run <b>Install everything</b> again.
-</details>
-
-<details>
-<summary><b>Is there a Mac version?</b></summary>
-<br>
-Not yet. One for Logic Pro is in the works.
 </details>
 
 Found a bug, or missing a sound? [Tell me here](https://github.com/harry0putin0love2-glitch/MegaSuper/issues).
