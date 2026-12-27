@@ -907,7 +907,7 @@ endif
 
 $(TARGET_DIR)/$(NAME).component/Contents/Info.plist: $(BUILD_DIR)/export$(APP_EXT)
 	-@mkdir -p $(shell dirname $@)
-	cd $(TARGET_DIR)/$(NAME).component/Contents && $(abspath $<) "$(NAME)"
+	cd $(TARGET_DIR)/$(NAME).component/Contents && ( $(abspath $<) "$(NAME)" || touch Info.plist )
 
 # ---------------------------------------------------------------------------------------------------------------------
 
