@@ -1,0 +1,1118 @@
+/Applications/Xcode_16.4.app/Contents/Developer/usr/bin/make -C /Users/runner/work/MegaSuper/MegaSuper/dpf/dgl opengl
+Compiling DistrhoUIMain.cpp (AU)
+Compiling DistrhoPluginMain.cpp (AU)
+Compiling DistrhoUI_macOS.mm (Megasynth)
+Compiling src/Application.cpp
+Compiling src/ApplicationPrivateData.cpp
+Compiling src/Color.cpp
+Compiling src/EventHandlers.cpp
+Compiling DistrhoPluginMain.cpp (EXPORT)
+Compiling DistrhoUIMain.cpp (EXPORT)
+Compiling src/Geometry.cpp
+Compiling DistrhoPluginMain.cpp (VST3)
+Compiling src/ImageBase.cpp
+Compiling src/ImageBaseWidgets.cpp
+Compiling DistrhoUIMain.cpp (VST3)
+Compiling src/Layout.cpp
+Compiling src/Resources.cpp
+Compiling src/SubWidget.cpp
+Compiling src/SubWidgetPrivateData.cpp
+Compiling src/TopLevelWidget.cpp
+Compiling src/TopLevelWidgetPrivateData.cpp
+Compiling src/Widget.cpp
+Compiling src/WidgetPrivateData.cpp
+Compiling src/Window.cpp
+Compiling src/WindowPrivateData.cpp
+Compiling src/OpenGL.cpp (OpenGL variant)
+Compiling src/OpenGL2.cpp (OpenGL variant)
+Compiling src/NanoVG.cpp (OpenGL variant)
+Compiling src/pugl.mm (OpenGL variant)
+Creating libdgl-opengl.a
+Creating AU component for Megasynth
+Creating export tool for Megasynth
+Creating VST3 plugin for Megasynth
+cd build/bin-mac-arm64/Megasynth.component/Contents && ( /Users/runner/work/MegaSuper/MegaSuper/mega/build/obj-mac-arm64/export "Megasynth" || touch Info.plist )
+/bin/sh: /Users/runner/work/MegaSuper/MegaSuper/mega/build/obj-mac-arm64/export: Bad CPU type in executable
+/Applications/Xcode_16.4.app/Contents/Developer/usr/bin/make -C /Users/runner/work/MegaSuper/MegaSuper/dpf/dgl opengl
+Compiling DistrhoPluginMain.cpp (AU)
+Compiling DistrhoUIMain.cpp (AU)
+Compiling DistrhoUI_macOS.mm (Megasynth)
+Compiling src/Application.cpp
+Compiling src/ApplicationPrivateData.cpp
+Compiling DistrhoPluginMain.cpp (EXPORT)
+Compiling src/Color.cpp
+Compiling DistrhoUIMain.cpp (EXPORT)
+Compiling src/EventHandlers.cpp
+Compiling src/Geometry.cpp
+Compiling DistrhoPluginMain.cpp (VST3)
+Compiling DistrhoUIMain.cpp (VST3)
+Compiling src/ImageBase.cpp
+Compiling src/ImageBaseWidgets.cpp
+Compiling src/Layout.cpp
+Compiling src/Resources.cpp
+Compiling src/SubWidget.cpp
+Compiling src/SubWidgetPrivateData.cpp
+Compiling src/TopLevelWidget.cpp
+Compiling src/TopLevelWidgetPrivateData.cpp
+Compiling src/Widget.cpp
+Compiling src/WidgetPrivateData.cpp
+Compiling src/Window.cpp
+Compiling src/WindowPrivateData.cpp
+Compiling src/OpenGL.cpp (OpenGL variant)
+Compiling src/OpenGL2.cpp (OpenGL variant)
+Compiling src/NanoVG.cpp (OpenGL variant)
+Compiling src/pugl.mm (OpenGL variant)
+Creating libdgl-opengl.a
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ranlib: file: ../build/libdgl-opengl.a(ImageBaseWidgets.cpp.o) has no symbols
+Creating AU component for Megasynth
+Creating export tool for Megasynth
+Creating VST3 plugin for Megasynth
+cd build/bin-mac-x86_64/Megasynth.component/Contents && ( /Users/runner/work/MegaSuper/MegaSuper/mega/build/obj-mac-x86_64/export "Megasynth" || touch Info.plist )
+[dpf] Unknown license string 'Free'
+Writing Info.plist... done!
+/Applications/Xcode_16.4.app/Contents/Developer/usr/bin/make -C /Users/runner/work/MegaSuper/MegaSuper/dpf/dgl opengl
+Compiling DistrhoUIMain.cpp (AU)
+Compiling DistrhoUI_macOS.mm (SoulThief)
+Compiling DistrhoPluginMain.cpp (AU)
+Compiling src/Application.cpp
+Compiling src/ApplicationPrivateData.cpp
+Compiling DistrhoPluginMain.cpp (EXPORT)
+Compiling src/Color.cpp
+Compiling src/EventHandlers.cpp
+Compiling src/Geometry.cpp
+Compiling DistrhoUIMain.cpp (EXPORT)
+Compiling src/ImageBase.cpp
+Compiling src/ImageBaseWidgets.cpp
+Compiling src/Layout.cpp
+Compiling src/Resources.cpp
+Compiling DistrhoPluginMain.cpp (VST3)
+Compiling src/SubWidget.cpp
+Compiling DistrhoUIMain.cpp (VST3)
+Compiling src/SubWidgetPrivateData.cpp
+Compiling src/TopLevelWidget.cpp
+Compiling src/TopLevelWidgetPrivateData.cpp
+Compiling src/Widget.cpp
+Compiling src/WidgetPrivateData.cpp
+Compiling src/Window.cpp
+Compiling src/WindowPrivateData.cpp
+Compiling src/OpenGL.cpp (OpenGL variant)
+Compiling src/OpenGL2.cpp (OpenGL variant)
+Compiling src/NanoVG.cpp (OpenGL variant)
+Compiling src/pugl.mm (OpenGL variant)
+Creating libdgl-opengl.a
+Creating AU component for SoulThief
+Creating export tool for SoulThief
+Creating VST3 plugin for SoulThief
+cd build/bin-mac-arm64/SoulThief.component/Contents && ( /Users/runner/work/MegaSuper/MegaSuper/soul/build/obj-mac-arm64/export "SoulThief" || touch Info.plist )
+/bin/sh: /Users/runner/work/MegaSuper/MegaSuper/soul/build/obj-mac-arm64/export: Bad CPU type in executable
+Compiling DistrhoUI_macOS.mm (SoulThief)
+Compiling DistrhoUIMain.cpp (AU)
+/Applications/Xcode_16.4.app/Contents/Developer/usr/bin/make -C /Users/runner/work/MegaSuper/MegaSuper/dpf/dgl opengl
+Compiling DistrhoPluginMain.cpp (AU)
+Compiling src/Application.cpp
+Compiling src/ApplicationPrivateData.cpp
+Compiling DistrhoPluginMain.cpp (EXPORT)
+Compiling src/Color.cpp
+Compiling src/EventHandlers.cpp
+Compiling DistrhoUIMain.cpp (EXPORT)
+Compiling src/Geometry.cpp
+Compiling DistrhoPluginMain.cpp (VST3)
+Compiling DistrhoUIMain.cpp (VST3)
+Compiling src/ImageBase.cpp
+Compiling src/ImageBaseWidgets.cpp
+Compiling src/Layout.cpp
+Compiling src/Resources.cpp
+Compiling src/SubWidget.cpp
+Compiling src/SubWidgetPrivateData.cpp
+Compiling src/TopLevelWidget.cpp
+Compiling src/TopLevelWidgetPrivateData.cpp
+Compiling src/Widget.cpp
+Compiling src/WidgetPrivateData.cpp
+Compiling src/Window.cpp
+Compiling src/WindowPrivateData.cpp
+Compiling src/OpenGL.cpp (OpenGL variant)
+Compiling src/OpenGL2.cpp (OpenGL variant)
+Compiling src/NanoVG.cpp (OpenGL variant)
+Compiling src/pugl.mm (OpenGL variant)
+Creating libdgl-opengl.a
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ranlib: file: ../build/libdgl-opengl.a(ImageBaseWidgets.cpp.o) has no symbols
+Creating AU component for SoulThief
+Creating export tool for SoulThief
+Creating VST3 plugin for SoulThief
+cd build/bin-mac-x86_64/SoulThief.component/Contents && ( /Users/runner/work/MegaSuper/MegaSuper/soul/build/obj-mac-x86_64/export "SoulThief" || touch Info.plist )
+[dpf] Unknown license string 'Free'
+Writing Info.plist... done!
+Compiling DistrhoUI_macOS.mm (Aegis)
+Compiling DistrhoUIMain.cpp (AU)
+/Applications/Xcode_16.4.app/Contents/Developer/usr/bin/make -C /Users/runner/work/MegaSuper/MegaSuper/dpf/dgl opengl
+Compiling DistrhoPluginMain.cpp (AU)
+Compiling src/Application.cpp
+Compiling src/ApplicationPrivateData.cpp
+Compiling DistrhoPluginMain.cpp (EXPORT)
+Compiling src/Color.cpp
+Compiling src/EventHandlers.cpp
+Compiling DistrhoUIMain.cpp (EXPORT)
+Compiling src/Geometry.cpp
+Compiling src/ImageBase.cpp
+Compiling DistrhoPluginMain.cpp (VST3)
+Compiling DistrhoUIMain.cpp (VST3)
+Compiling src/ImageBaseWidgets.cpp
+Compiling src/Layout.cpp
+Compiling src/Resources.cpp
+Compiling src/SubWidget.cpp
+Compiling src/SubWidgetPrivateData.cpp
+Compiling src/TopLevelWidget.cpp
+Compiling src/TopLevelWidgetPrivateData.cpp
+Compiling src/Widget.cpp
+Compiling src/WidgetPrivateData.cpp
+Compiling src/Window.cpp
+Compiling src/WindowPrivateData.cpp
+Compiling src/OpenGL.cpp (OpenGL variant)
+Compiling src/OpenGL2.cpp (OpenGL variant)
+Compiling src/NanoVG.cpp (OpenGL variant)
+Compiling src/pugl.mm (OpenGL variant)
+Creating libdgl-opengl.a
+Creating AU component for Aegis
+Creating export tool for Aegis
+Creating VST3 plugin for Aegis
+cd build/bin-mac-arm64/Aegis.component/Contents && ( /Users/runner/work/MegaSuper/MegaSuper/fx/build/obj-mac-arm64/Aegis/export "Aegis" || touch Info.plist )
+/bin/sh: /Users/runner/work/MegaSuper/MegaSuper/fx/build/obj-mac-arm64/Aegis/export: Bad CPU type in executable
+Compiling DistrhoUI_macOS.mm (Aegis)
+Compiling DistrhoUIMain.cpp (AU)
+/Applications/Xcode_16.4.app/Contents/Developer/usr/bin/make -C /Users/runner/work/MegaSuper/MegaSuper/dpf/dgl opengl
+Compiling DistrhoPluginMain.cpp (AU)
+Compiling src/Application.cpp
+Compiling src/ApplicationPrivateData.cpp
+Compiling DistrhoPluginMain.cpp (EXPORT)
+Compiling src/Color.cpp
+Compiling DistrhoUIMain.cpp (EXPORT)
+Compiling src/EventHandlers.cpp
+Compiling src/Geometry.cpp
+Compiling src/ImageBase.cpp
+Compiling src/ImageBaseWidgets.cpp
+Compiling src/Layout.cpp
+Compiling src/Resources.cpp
+Compiling src/SubWidget.cpp
+Compiling src/SubWidgetPrivateData.cpp
+Compiling DistrhoPluginMain.cpp (VST3)
+Compiling src/TopLevelWidget.cpp
+Compiling DistrhoUIMain.cpp (VST3)
+Compiling src/TopLevelWidgetPrivateData.cpp
+Compiling src/Widget.cpp
+Compiling src/WidgetPrivateData.cpp
+Compiling src/Window.cpp
+Compiling src/WindowPrivateData.cpp
+Compiling src/OpenGL.cpp (OpenGL variant)
+Compiling src/OpenGL2.cpp (OpenGL variant)
+Compiling src/NanoVG.cpp (OpenGL variant)
+Compiling src/pugl.mm (OpenGL variant)
+Creating libdgl-opengl.a
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ranlib: file: ../build/libdgl-opengl.a(ImageBaseWidgets.cpp.o) has no symbols
+Creating AU component for Aegis
+Creating export tool for Aegis
+Creating VST3 plugin for Aegis
+cd build/bin-mac-x86_64/Aegis.component/Contents && ( /Users/runner/work/MegaSuper/MegaSuper/fx/build/obj-mac-x86_64/Aegis/export "Aegis" || touch Info.plist )
+[dpf] Unknown license string 'Made for you'
+Writing Info.plist... done!
+/Applications/Xcode_16.4.app/Contents/Developer/usr/bin/make -C /Users/runner/work/MegaSuper/MegaSuper/dpf/dgl opengl
+Compiling DistrhoUIMain.cpp (AU)
+Compiling DistrhoUI_macOS.mm (Cathedral)
+Compiling DistrhoPluginMain.cpp (AU)
+Compiling src/Application.cpp
+Compiling src/ApplicationPrivateData.cpp
+Compiling src/Color.cpp
+Compiling src/EventHandlers.cpp
+Compiling DistrhoPluginMain.cpp (EXPORT)
+Compiling src/Geometry.cpp
+Compiling DistrhoUIMain.cpp (EXPORT)
+Compiling src/ImageBase.cpp
+Compiling src/ImageBaseWidgets.cpp
+Compiling src/Layout.cpp
+Compiling DistrhoPluginMain.cpp (VST3)
+Compiling src/Resources.cpp
+Compiling DistrhoUIMain.cpp (VST3)
+Compiling src/SubWidget.cpp
+Compiling src/SubWidgetPrivateData.cpp
+Compiling src/TopLevelWidget.cpp
+Compiling src/TopLevelWidgetPrivateData.cpp
+Compiling src/Widget.cpp
+Compiling src/WidgetPrivateData.cpp
+Compiling src/Window.cpp
+Compiling src/WindowPrivateData.cpp
+Compiling src/OpenGL.cpp (OpenGL variant)
+Compiling src/OpenGL2.cpp (OpenGL variant)
+Compiling src/NanoVG.cpp (OpenGL variant)
+Compiling src/pugl.mm (OpenGL variant)
+Creating libdgl-opengl.a
+Creating AU component for Cathedral
+Creating export tool for Cathedral
+Creating VST3 plugin for Cathedral
+cd build/bin-mac-arm64/Cathedral.component/Contents && ( /Users/runner/work/MegaSuper/MegaSuper/fx/build/obj-mac-arm64/Cathedral/export "Cathedral" || touch Info.plist )
+/bin/sh: /Users/runner/work/MegaSuper/MegaSuper/fx/build/obj-mac-arm64/Cathedral/export: Bad CPU type in executable
+/Applications/Xcode_16.4.app/Contents/Developer/usr/bin/make -C /Users/runner/work/MegaSuper/MegaSuper/dpf/dgl opengl
+Compiling DistrhoUIMain.cpp (AU)
+Compiling DistrhoPluginMain.cpp (AU)
+Compiling DistrhoUI_macOS.mm (Cathedral)
+Compiling src/Application.cpp
+Compiling src/ApplicationPrivateData.cpp
+Compiling DistrhoPluginMain.cpp (EXPORT)
+Compiling src/Color.cpp
+Compiling src/EventHandlers.cpp
+Compiling DistrhoUIMain.cpp (EXPORT)
+Compiling src/Geometry.cpp
+Compiling src/ImageBase.cpp
+Compiling DistrhoPluginMain.cpp (VST3)
+Compiling src/ImageBaseWidgets.cpp
+Compiling src/Layout.cpp
+Compiling src/Resources.cpp
+Compiling src/SubWidget.cpp
+Compiling DistrhoUIMain.cpp (VST3)
+Compiling src/SubWidgetPrivateData.cpp
+Compiling src/TopLevelWidget.cpp
+Compiling src/TopLevelWidgetPrivateData.cpp
+Compiling src/Widget.cpp
+Compiling src/WidgetPrivateData.cpp
+Compiling src/Window.cpp
+Compiling src/WindowPrivateData.cpp
+Compiling src/OpenGL.cpp (OpenGL variant)
+Compiling src/OpenGL2.cpp (OpenGL variant)
+Compiling src/NanoVG.cpp (OpenGL variant)
+Compiling src/pugl.mm (OpenGL variant)
+Creating libdgl-opengl.a
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ranlib: file: ../build/libdgl-opengl.a(ImageBaseWidgets.cpp.o) has no symbols
+Creating AU component for Cathedral
+Creating export tool for Cathedral
+Creating VST3 plugin for Cathedral
+cd build/bin-mac-x86_64/Cathedral.component/Contents && ( /Users/runner/work/MegaSuper/MegaSuper/fx/build/obj-mac-x86_64/Cathedral/export "Cathedral" || touch Info.plist )
+[dpf] Unknown license string 'Made for you'
+Writing Info.plist... done!
+Compiling DistrhoUI_macOS.mm (Clarion)
+Compiling DistrhoUIMain.cpp (AU)
+/Applications/Xcode_16.4.app/Contents/Developer/usr/bin/make -C /Users/runner/work/MegaSuper/MegaSuper/dpf/dgl opengl
+Compiling DistrhoPluginMain.cpp (AU)
+Compiling src/Application.cpp
+Compiling src/ApplicationPrivateData.cpp
+Compiling src/Color.cpp
+Compiling DistrhoPluginMain.cpp (EXPORT)
+Compiling src/EventHandlers.cpp
+Compiling DistrhoUIMain.cpp (EXPORT)
+Compiling src/Geometry.cpp
+Compiling src/ImageBase.cpp
+Compiling src/ImageBaseWidgets.cpp
+Compiling src/Layout.cpp
+Compiling src/Resources.cpp
+Compiling src/SubWidget.cpp
+Compiling src/SubWidgetPrivateData.cpp
+Compiling DistrhoPluginMain.cpp (VST3)
+Compiling src/TopLevelWidget.cpp
+Compiling DistrhoUIMain.cpp (VST3)
+Compiling src/TopLevelWidgetPrivateData.cpp
+Compiling src/Widget.cpp
+Compiling src/WidgetPrivateData.cpp
+Compiling src/Window.cpp
+Compiling src/WindowPrivateData.cpp
+Compiling src/OpenGL.cpp (OpenGL variant)
+Compiling src/OpenGL2.cpp (OpenGL variant)
+Compiling src/NanoVG.cpp (OpenGL variant)
+Compiling src/pugl.mm (OpenGL variant)
+Creating libdgl-opengl.a
+Creating AU component for Clarion
+Creating export tool for Clarion
+Creating VST3 plugin for Clarion
+cd build/bin-mac-arm64/Clarion.component/Contents && ( /Users/runner/work/MegaSuper/MegaSuper/fx/build/obj-mac-arm64/Clarion/export "Clarion" || touch Info.plist )
+/bin/sh: /Users/runner/work/MegaSuper/MegaSuper/fx/build/obj-mac-arm64/Clarion/export: Bad CPU type in executable
+/Applications/Xcode_16.4.app/Contents/Developer/usr/bin/make -C /Users/runner/work/MegaSuper/MegaSuper/dpf/dgl opengl
+Compiling DistrhoPluginMain.cpp (AU)
+Compiling DistrhoUIMain.cpp (AU)
+Compiling DistrhoUI_macOS.mm (Clarion)
+Compiling src/Application.cpp
+Compiling src/ApplicationPrivateData.cpp
+Compiling DistrhoPluginMain.cpp (EXPORT)
+Compiling src/Color.cpp
+Compiling DistrhoUIMain.cpp (EXPORT)
+Compiling src/EventHandlers.cpp
+Compiling src/Geometry.cpp
+Compiling DistrhoPluginMain.cpp (VST3)
+Compiling src/ImageBase.cpp
+Compiling src/ImageBaseWidgets.cpp
+Compiling src/Layout.cpp
+Compiling src/Resources.cpp
+Compiling DistrhoUIMain.cpp (VST3)
+Compiling src/SubWidget.cpp
+Compiling src/SubWidgetPrivateData.cpp
+Compiling src/TopLevelWidget.cpp
+Compiling src/TopLevelWidgetPrivateData.cpp
+Compiling src/Widget.cpp
+Compiling src/WidgetPrivateData.cpp
+Compiling src/Window.cpp
+Compiling src/WindowPrivateData.cpp
+Compiling src/OpenGL.cpp (OpenGL variant)
+Compiling src/OpenGL2.cpp (OpenGL variant)
+Compiling src/NanoVG.cpp (OpenGL variant)
+Compiling src/pugl.mm (OpenGL variant)
+Creating libdgl-opengl.a
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ranlib: file: ../build/libdgl-opengl.a(ImageBaseWidgets.cpp.o) has no symbols
+Creating AU component for Clarion
+Creating export tool for Clarion
+Creating VST3 plugin for Clarion
+cd build/bin-mac-x86_64/Clarion.component/Contents && ( /Users/runner/work/MegaSuper/MegaSuper/fx/build/obj-mac-x86_64/Clarion/export "Clarion" || touch Info.plist )
+[dpf] Unknown license string 'Made for you'
+Writing Info.plist... done!
+/Applications/Xcode_16.4.app/Contents/Developer/usr/bin/make -C /Users/runner/work/MegaSuper/MegaSuper/dpf/dgl opengl
+Compiling DistrhoUIMain.cpp (AU)
+Compiling DistrhoUI_macOS.mm (Covenant)
+Compiling DistrhoPluginMain.cpp (AU)
+Compiling src/Application.cpp
+Compiling src/ApplicationPrivateData.cpp
+Compiling DistrhoPluginMain.cpp (EXPORT)
+Compiling src/Color.cpp
+Compiling DistrhoUIMain.cpp (EXPORT)
+Compiling src/EventHandlers.cpp
+Compiling src/Geometry.cpp
+Compiling src/ImageBase.cpp
+Compiling DistrhoPluginMain.cpp (VST3)
+Compiling DistrhoUIMain.cpp (VST3)
+Compiling src/ImageBaseWidgets.cpp
+Compiling src/Layout.cpp
+Compiling src/Resources.cpp
+Compiling src/SubWidget.cpp
+Compiling src/SubWidgetPrivateData.cpp
+Compiling src/TopLevelWidget.cpp
+Compiling src/TopLevelWidgetPrivateData.cpp
+Compiling src/Widget.cpp
+Compiling src/WidgetPrivateData.cpp
+Compiling src/Window.cpp
+Compiling src/WindowPrivateData.cpp
+Compiling src/OpenGL.cpp (OpenGL variant)
+Compiling src/OpenGL2.cpp (OpenGL variant)
+Compiling src/NanoVG.cpp (OpenGL variant)
+Compiling src/pugl.mm (OpenGL variant)
+Creating libdgl-opengl.a
+Creating AU component for Covenant
+Creating export tool for Covenant
+Creating VST3 plugin for Covenant
+cd build/bin-mac-arm64/Covenant.component/Contents && ( /Users/runner/work/MegaSuper/MegaSuper/fx/build/obj-mac-arm64/Covenant/export "Covenant" || touch Info.plist )
+/bin/sh: /Users/runner/work/MegaSuper/MegaSuper/fx/build/obj-mac-arm64/Covenant/export: Bad CPU type in executable
+Compiling DistrhoUI_macOS.mm (Covenant)
+/Applications/Xcode_16.4.app/Contents/Developer/usr/bin/make -C /Users/runner/work/MegaSuper/MegaSuper/dpf/dgl opengl
+Compiling DistrhoPluginMain.cpp (AU)
+Compiling DistrhoUIMain.cpp (AU)
+Compiling src/Application.cpp
+Compiling src/ApplicationPrivateData.cpp
+Compiling DistrhoPluginMain.cpp (EXPORT)
+Compiling src/Color.cpp
+Compiling DistrhoUIMain.cpp (EXPORT)
+Compiling src/EventHandlers.cpp
+Compiling DistrhoPluginMain.cpp (VST3)
+Compiling src/Geometry.cpp
+Compiling src/ImageBase.cpp
+Compiling DistrhoUIMain.cpp (VST3)
+Compiling src/ImageBaseWidgets.cpp
+Compiling src/Layout.cpp
+Compiling src/Resources.cpp
+Compiling src/SubWidget.cpp
+Compiling src/SubWidgetPrivateData.cpp
+Compiling src/TopLevelWidget.cpp
+Compiling src/TopLevelWidgetPrivateData.cpp
+Compiling src/Widget.cpp
+Compiling src/WidgetPrivateData.cpp
+Compiling src/Window.cpp
+Compiling src/WindowPrivateData.cpp
+Compiling src/OpenGL.cpp (OpenGL variant)
+Compiling src/OpenGL2.cpp (OpenGL variant)
+Compiling src/NanoVG.cpp (OpenGL variant)
+Compiling src/pugl.mm (OpenGL variant)
+Creating libdgl-opengl.a
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ranlib: file: ../build/libdgl-opengl.a(ImageBaseWidgets.cpp.o) has no symbols
+Creating AU component for Covenant
+Creating export tool for Covenant
+Creating VST3 plugin for Covenant
+cd build/bin-mac-x86_64/Covenant.component/Contents && ( /Users/runner/work/MegaSuper/MegaSuper/fx/build/obj-mac-x86_64/Covenant/export "Covenant" || touch Info.plist )
+[dpf] Unknown license string 'Made for you'
+Writing Info.plist... done!
+Compiling DistrhoUI_macOS.mm (Forge)
+/Applications/Xcode_16.4.app/Contents/Developer/usr/bin/make -C /Users/runner/work/MegaSuper/MegaSuper/dpf/dgl opengl
+Compiling DistrhoUIMain.cpp (AU)
+Compiling DistrhoPluginMain.cpp (AU)
+Compiling src/Application.cpp
+Compiling src/ApplicationPrivateData.cpp
+Compiling DistrhoPluginMain.cpp (EXPORT)
+Compiling src/Color.cpp
+Compiling DistrhoUIMain.cpp (EXPORT)
+Compiling src/EventHandlers.cpp
+Compiling src/Geometry.cpp
+Compiling DistrhoPluginMain.cpp (VST3)
+Compiling src/ImageBase.cpp
+Compiling src/ImageBaseWidgets.cpp
+Compiling src/Layout.cpp
+Compiling src/Resources.cpp
+Compiling src/SubWidget.cpp
+Compiling DistrhoUIMain.cpp (VST3)
+Compiling src/SubWidgetPrivateData.cpp
+Compiling src/TopLevelWidget.cpp
+Compiling src/TopLevelWidgetPrivateData.cpp
+Compiling src/Widget.cpp
+Compiling src/WidgetPrivateData.cpp
+Compiling src/Window.cpp
+Compiling src/WindowPrivateData.cpp
+Compiling src/OpenGL.cpp (OpenGL variant)
+Compiling src/OpenGL2.cpp (OpenGL variant)
+Compiling src/NanoVG.cpp (OpenGL variant)
+Compiling src/pugl.mm (OpenGL variant)
+Creating libdgl-opengl.a
+Creating AU component for Forge
+Creating export tool for Forge
+Creating VST3 plugin for Forge
+cd build/bin-mac-arm64/Forge.component/Contents && ( /Users/runner/work/MegaSuper/MegaSuper/fx/build/obj-mac-arm64/Forge/export "Forge" || touch Info.plist )
+/bin/sh: /Users/runner/work/MegaSuper/MegaSuper/fx/build/obj-mac-arm64/Forge/export: Bad CPU type in executable
+/Applications/Xcode_16.4.app/Contents/Developer/usr/bin/make -C /Users/runner/work/MegaSuper/MegaSuper/dpf/dgl opengl
+Compiling DistrhoUIMain.cpp (AU)
+Compiling DistrhoPluginMain.cpp (AU)
+Compiling DistrhoUI_macOS.mm (Forge)
+Compiling src/Application.cpp
+Compiling src/ApplicationPrivateData.cpp
+Compiling DistrhoPluginMain.cpp (EXPORT)
+Compiling src/Color.cpp
+Compiling DistrhoUIMain.cpp (EXPORT)
+Compiling src/EventHandlers.cpp
+Compiling src/Geometry.cpp
+Compiling DistrhoPluginMain.cpp (VST3)
+Compiling src/ImageBase.cpp
+Compiling DistrhoUIMain.cpp (VST3)
+Compiling src/ImageBaseWidgets.cpp
+Compiling src/Layout.cpp
+Compiling src/Resources.cpp
+Compiling src/SubWidget.cpp
+Compiling src/SubWidgetPrivateData.cpp
+Compiling src/TopLevelWidget.cpp
+Compiling src/TopLevelWidgetPrivateData.cpp
+Compiling src/Widget.cpp
+Compiling src/WidgetPrivateData.cpp
+Compiling src/Window.cpp
+Compiling src/WindowPrivateData.cpp
+Compiling src/OpenGL.cpp (OpenGL variant)
+Compiling src/OpenGL2.cpp (OpenGL variant)
+Compiling src/NanoVG.cpp (OpenGL variant)
+Compiling src/pugl.mm (OpenGL variant)
+Creating libdgl-opengl.a
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ranlib: file: ../build/libdgl-opengl.a(ImageBaseWidgets.cpp.o) has no symbols
+Creating AU component for Forge
+Creating export tool for Forge
+Creating VST3 plugin for Forge
+cd build/bin-mac-x86_64/Forge.component/Contents && ( /Users/runner/work/MegaSuper/MegaSuper/fx/build/obj-mac-x86_64/Forge/export "Forge" || touch Info.plist )
+[dpf] Unknown license string 'Made for you'
+Writing Info.plist... done!
+/Applications/Xcode_16.4.app/Contents/Developer/usr/bin/make -C /Users/runner/work/MegaSuper/MegaSuper/dpf/dgl opengl
+Compiling DistrhoUIMain.cpp (AU)
+Compiling DistrhoPluginMain.cpp (AU)
+Compiling DistrhoUI_macOS.mm (Hydra)
+Compiling src/Application.cpp
+Compiling src/ApplicationPrivateData.cpp
+Compiling DistrhoPluginMain.cpp (EXPORT)
+Compiling src/Color.cpp
+Compiling DistrhoUIMain.cpp (EXPORT)
+Compiling src/EventHandlers.cpp
+Compiling src/Geometry.cpp
+Compiling src/ImageBase.cpp
+Compiling DistrhoPluginMain.cpp (VST3)
+Compiling DistrhoUIMain.cpp (VST3)
+Compiling src/ImageBaseWidgets.cpp
+Compiling src/Layout.cpp
+Compiling src/Resources.cpp
+Compiling src/SubWidget.cpp
+Compiling src/SubWidgetPrivateData.cpp
+Compiling src/TopLevelWidget.cpp
+Compiling src/TopLevelWidgetPrivateData.cpp
+Compiling src/Widget.cpp
+Compiling src/WidgetPrivateData.cpp
+Compiling src/Window.cpp
+Compiling src/WindowPrivateData.cpp
+Compiling src/OpenGL.cpp (OpenGL variant)
+Compiling src/OpenGL2.cpp (OpenGL variant)
+Compiling src/NanoVG.cpp (OpenGL variant)
+Compiling src/pugl.mm (OpenGL variant)
+Creating libdgl-opengl.a
+Creating AU component for Hydra
+Creating export tool for Hydra
+Creating VST3 plugin for Hydra
+cd build/bin-mac-arm64/Hydra.component/Contents && ( /Users/runner/work/MegaSuper/MegaSuper/fx/build/obj-mac-arm64/Hydra/export "Hydra" || touch Info.plist )
+/bin/sh: /Users/runner/work/MegaSuper/MegaSuper/fx/build/obj-mac-arm64/Hydra/export: Bad CPU type in executable
+/Applications/Xcode_16.4.app/Contents/Developer/usr/bin/make -C /Users/runner/work/MegaSuper/MegaSuper/dpf/dgl opengl
+Compiling DistrhoPluginMain.cpp (AU)
+Compiling DistrhoUIMain.cpp (AU)
+Compiling DistrhoUI_macOS.mm (Hydra)
+Compiling src/Application.cpp
+Compiling src/ApplicationPrivateData.cpp
+Compiling DistrhoPluginMain.cpp (EXPORT)
+Compiling src/Color.cpp
+Compiling src/EventHandlers.cpp
+Compiling DistrhoUIMain.cpp (EXPORT)
+Compiling src/Geometry.cpp
+Compiling src/ImageBase.cpp
+Compiling DistrhoPluginMain.cpp (VST3)
+Compiling DistrhoUIMain.cpp (VST3)
+Compiling src/ImageBaseWidgets.cpp
+Compiling src/Layout.cpp
+Compiling src/Resources.cpp
+Compiling src/SubWidget.cpp
+Compiling src/SubWidgetPrivateData.cpp
+Compiling src/TopLevelWidget.cpp
+Compiling src/TopLevelWidgetPrivateData.cpp
+Compiling src/Widget.cpp
+Compiling src/WidgetPrivateData.cpp
+Compiling src/Window.cpp
+Compiling src/WindowPrivateData.cpp
+Compiling src/OpenGL.cpp (OpenGL variant)
+Compiling src/OpenGL2.cpp (OpenGL variant)
+Compiling src/NanoVG.cpp (OpenGL variant)
+Compiling src/pugl.mm (OpenGL variant)
+Creating libdgl-opengl.a
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ranlib: file: ../build/libdgl-opengl.a(ImageBaseWidgets.cpp.o) has no symbols
+Creating AU component for Hydra
+Creating export tool for Hydra
+Creating VST3 plugin for Hydra
+cd build/bin-mac-x86_64/Hydra.component/Contents && ( /Users/runner/work/MegaSuper/MegaSuper/fx/build/obj-mac-x86_64/Hydra/export "Hydra" || touch Info.plist )
+[dpf] Unknown license string 'Made for you'
+Writing Info.plist... done!
+Compiling DistrhoUI_macOS.mm (Moongate)
+/Applications/Xcode_16.4.app/Contents/Developer/usr/bin/make -C /Users/runner/work/MegaSuper/MegaSuper/dpf/dgl opengl
+Compiling DistrhoUIMain.cpp (AU)
+Compiling DistrhoPluginMain.cpp (AU)
+Compiling src/Application.cpp
+Compiling src/ApplicationPrivateData.cpp
+Compiling DistrhoPluginMain.cpp (EXPORT)
+Compiling src/Color.cpp
+Compiling DistrhoUIMain.cpp (EXPORT)
+Compiling src/EventHandlers.cpp
+Compiling src/Geometry.cpp
+Compiling src/ImageBase.cpp
+Compiling src/ImageBaseWidgets.cpp
+Compiling src/Layout.cpp
+Compiling DistrhoPluginMain.cpp (VST3)
+Compiling src/Resources.cpp
+Compiling DistrhoUIMain.cpp (VST3)
+Compiling src/SubWidget.cpp
+Compiling src/SubWidgetPrivateData.cpp
+Compiling src/TopLevelWidget.cpp
+Compiling src/TopLevelWidgetPrivateData.cpp
+Compiling src/Widget.cpp
+Compiling src/WidgetPrivateData.cpp
+Compiling src/Window.cpp
+Compiling src/WindowPrivateData.cpp
+Compiling src/OpenGL.cpp (OpenGL variant)
+Compiling src/OpenGL2.cpp (OpenGL variant)
+Compiling src/NanoVG.cpp (OpenGL variant)
+Compiling src/pugl.mm (OpenGL variant)
+Creating libdgl-opengl.a
+Creating AU component for Moongate
+Creating export tool for Moongate
+Creating VST3 plugin for Moongate
+cd build/bin-mac-arm64/Moongate.component/Contents && ( /Users/runner/work/MegaSuper/MegaSuper/fx/build/obj-mac-arm64/Moongate/export "Moongate" || touch Info.plist )
+/bin/sh: /Users/runner/work/MegaSuper/MegaSuper/fx/build/obj-mac-arm64/Moongate/export: Bad CPU type in executable
+/Applications/Xcode_16.4.app/Contents/Developer/usr/bin/make -C /Users/runner/work/MegaSuper/MegaSuper/dpf/dgl opengl
+Compiling DistrhoPluginMain.cpp (AU)
+Compiling DistrhoUI_macOS.mm (Moongate)
+Compiling DistrhoUIMain.cpp (AU)
+Compiling src/Application.cpp
+Compiling src/ApplicationPrivateData.cpp
+Compiling DistrhoPluginMain.cpp (EXPORT)
+Compiling src/Color.cpp
+Compiling DistrhoUIMain.cpp (EXPORT)
+Compiling src/EventHandlers.cpp
+Compiling src/Geometry.cpp
+Compiling DistrhoPluginMain.cpp (VST3)
+Compiling DistrhoUIMain.cpp (VST3)
+Compiling src/ImageBase.cpp
+Compiling src/ImageBaseWidgets.cpp
+Compiling src/Layout.cpp
+Compiling src/Resources.cpp
+Compiling src/SubWidget.cpp
+Compiling src/SubWidgetPrivateData.cpp
+Compiling src/TopLevelWidget.cpp
+Compiling src/TopLevelWidgetPrivateData.cpp
+Compiling src/Widget.cpp
+Compiling src/WidgetPrivateData.cpp
+Compiling src/Window.cpp
+Compiling src/WindowPrivateData.cpp
+Compiling src/OpenGL.cpp (OpenGL variant)
+Compiling src/OpenGL2.cpp (OpenGL variant)
+Compiling src/NanoVG.cpp (OpenGL variant)
+Compiling src/pugl.mm (OpenGL variant)
+Creating libdgl-opengl.a
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ranlib: file: ../build/libdgl-opengl.a(ImageBaseWidgets.cpp.o) has no symbols
+Creating AU component for Moongate
+Creating export tool for Moongate
+Creating VST3 plugin for Moongate
+cd build/bin-mac-x86_64/Moongate.component/Contents && ( /Users/runner/work/MegaSuper/MegaSuper/fx/build/obj-mac-x86_64/Moongate/export "Moongate" || touch Info.plist )
+[dpf] Unknown license string 'Made for you'
+Writing Info.plist... done!
+/Applications/Xcode_16.4.app/Contents/Developer/usr/bin/make -C /Users/runner/work/MegaSuper/MegaSuper/dpf/dgl opengl
+Compiling DistrhoPluginMain.cpp (AU)
+Compiling DistrhoUIMain.cpp (AU)
+Compiling DistrhoUI_macOS.mm (Relic)
+Compiling src/Application.cpp
+Compiling src/ApplicationPrivateData.cpp
+Compiling DistrhoPluginMain.cpp (EXPORT)
+Compiling src/Color.cpp
+Compiling DistrhoUIMain.cpp (EXPORT)
+Compiling src/EventHandlers.cpp
+Compiling DistrhoPluginMain.cpp (VST3)
+Compiling src/Geometry.cpp
+Compiling DistrhoUIMain.cpp (VST3)
+Compiling src/ImageBase.cpp
+Compiling src/ImageBaseWidgets.cpp
+Compiling src/Layout.cpp
+Compiling src/Resources.cpp
+Compiling src/SubWidget.cpp
+Compiling src/SubWidgetPrivateData.cpp
+Compiling src/TopLevelWidget.cpp
+Compiling src/TopLevelWidgetPrivateData.cpp
+Compiling src/Widget.cpp
+Compiling src/WidgetPrivateData.cpp
+Compiling src/Window.cpp
+Compiling src/WindowPrivateData.cpp
+Compiling src/OpenGL.cpp (OpenGL variant)
+Compiling src/OpenGL2.cpp (OpenGL variant)
+Compiling src/NanoVG.cpp (OpenGL variant)
+Compiling src/pugl.mm (OpenGL variant)
+Creating libdgl-opengl.a
+Creating AU component for Relic
+Creating export tool for Relic
+Creating VST3 plugin for Relic
+cd build/bin-mac-arm64/Relic.component/Contents && ( /Users/runner/work/MegaSuper/MegaSuper/fx/build/obj-mac-arm64/Relic/export "Relic" || touch Info.plist )
+/bin/sh: /Users/runner/work/MegaSuper/MegaSuper/fx/build/obj-mac-arm64/Relic/export: Bad CPU type in executable
+/Applications/Xcode_16.4.app/Contents/Developer/usr/bin/make -C /Users/runner/work/MegaSuper/MegaSuper/dpf/dgl opengl
+Compiling DistrhoUIMain.cpp (AU)
+Compiling DistrhoPluginMain.cpp (AU)
+Compiling DistrhoUI_macOS.mm (Relic)
+Compiling src/Application.cpp
+Compiling src/ApplicationPrivateData.cpp
+Compiling DistrhoPluginMain.cpp (EXPORT)
+Compiling src/Color.cpp
+Compiling src/EventHandlers.cpp
+Compiling DistrhoUIMain.cpp (EXPORT)
+Compiling src/Geometry.cpp
+Compiling src/ImageBase.cpp
+Compiling src/ImageBaseWidgets.cpp
+Compiling DistrhoPluginMain.cpp (VST3)
+Compiling DistrhoUIMain.cpp (VST3)
+Compiling src/Layout.cpp
+Compiling src/Resources.cpp
+Compiling src/SubWidget.cpp
+Compiling src/SubWidgetPrivateData.cpp
+Compiling src/TopLevelWidget.cpp
+Compiling src/TopLevelWidgetPrivateData.cpp
+Compiling src/Widget.cpp
+Compiling src/WidgetPrivateData.cpp
+Compiling src/Window.cpp
+Compiling src/WindowPrivateData.cpp
+Compiling src/OpenGL.cpp (OpenGL variant)
+Compiling src/OpenGL2.cpp (OpenGL variant)
+Compiling src/NanoVG.cpp (OpenGL variant)
+Compiling src/pugl.mm (OpenGL variant)
+Creating libdgl-opengl.a
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ranlib: file: ../build/libdgl-opengl.a(ImageBaseWidgets.cpp.o) has no symbols
+Creating AU component for Relic
+Creating export tool for Relic
+Creating VST3 plugin for Relic
+cd build/bin-mac-x86_64/Relic.component/Contents && ( /Users/runner/work/MegaSuper/MegaSuper/fx/build/obj-mac-x86_64/Relic/export "Relic" || touch Info.plist )
+[dpf] Unknown license string 'Made for you'
+Writing Info.plist... done!
+/Applications/Xcode_16.4.app/Contents/Developer/usr/bin/make -C /Users/runner/work/MegaSuper/MegaSuper/dpf/dgl opengl
+Compiling DistrhoUIMain.cpp (AU)
+Compiling DistrhoUI_macOS.mm (Serpent)
+Compiling DistrhoPluginMain.cpp (AU)
+Compiling src/Application.cpp
+Compiling src/ApplicationPrivateData.cpp
+Compiling DistrhoPluginMain.cpp (EXPORT)
+Compiling src/Color.cpp
+Compiling src/EventHandlers.cpp
+Compiling src/Geometry.cpp
+Compiling DistrhoUIMain.cpp (EXPORT)
+Compiling src/ImageBase.cpp
+Compiling DistrhoPluginMain.cpp (VST3)
+Compiling DistrhoUIMain.cpp (VST3)
+Compiling src/ImageBaseWidgets.cpp
+Compiling src/Layout.cpp
+Compiling src/Resources.cpp
+Compiling src/SubWidget.cpp
+Compiling src/SubWidgetPrivateData.cpp
+Compiling src/TopLevelWidget.cpp
+Compiling src/TopLevelWidgetPrivateData.cpp
+Compiling src/Widget.cpp
+Compiling src/WidgetPrivateData.cpp
+Compiling src/Window.cpp
+Compiling src/WindowPrivateData.cpp
+Compiling src/OpenGL.cpp (OpenGL variant)
+Compiling src/OpenGL2.cpp (OpenGL variant)
+Compiling src/NanoVG.cpp (OpenGL variant)
+Compiling src/pugl.mm (OpenGL variant)
+Creating libdgl-opengl.a
+Creating AU component for Serpent
+Creating export tool for Serpent
+Creating VST3 plugin for Serpent
+cd build/bin-mac-arm64/Serpent.component/Contents && ( /Users/runner/work/MegaSuper/MegaSuper/fx/build/obj-mac-arm64/Serpent/export "Serpent" || touch Info.plist )
+/bin/sh: /Users/runner/work/MegaSuper/MegaSuper/fx/build/obj-mac-arm64/Serpent/export: Bad CPU type in executable
+/Applications/Xcode_16.4.app/Contents/Developer/usr/bin/make -C /Users/runner/work/MegaSuper/MegaSuper/dpf/dgl opengl
+Compiling DistrhoUIMain.cpp (AU)
+Compiling DistrhoPluginMain.cpp (AU)
+Compiling DistrhoUI_macOS.mm (Serpent)
+Compiling src/Application.cpp
+Compiling src/ApplicationPrivateData.cpp
+Compiling DistrhoPluginMain.cpp (EXPORT)
+Compiling src/Color.cpp
+Compiling DistrhoUIMain.cpp (EXPORT)
+Compiling src/EventHandlers.cpp
+Compiling src/Geometry.cpp
+Compiling src/ImageBase.cpp
+Compiling src/ImageBaseWidgets.cpp
+Compiling src/Layout.cpp
+Compiling DistrhoPluginMain.cpp (VST3)
+Compiling src/Resources.cpp
+Compiling src/SubWidget.cpp
+Compiling DistrhoUIMain.cpp (VST3)
+Compiling src/SubWidgetPrivateData.cpp
+Compiling src/TopLevelWidget.cpp
+Compiling src/TopLevelWidgetPrivateData.cpp
+Compiling src/Widget.cpp
+Compiling src/WidgetPrivateData.cpp
+Compiling src/Window.cpp
+Compiling src/WindowPrivateData.cpp
+Compiling src/OpenGL.cpp (OpenGL variant)
+Compiling src/OpenGL2.cpp (OpenGL variant)
+Compiling src/NanoVG.cpp (OpenGL variant)
+Compiling src/pugl.mm (OpenGL variant)
+Creating libdgl-opengl.a
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ranlib: file: ../build/libdgl-opengl.a(ImageBaseWidgets.cpp.o) has no symbols
+Creating AU component for Serpent
+Creating export tool for Serpent
+Creating VST3 plugin for Serpent
+cd build/bin-mac-x86_64/Serpent.component/Contents && ( /Users/runner/work/MegaSuper/MegaSuper/fx/build/obj-mac-x86_64/Serpent/export "Serpent" || touch Info.plist )
+[dpf] Unknown license string 'Made for you'
+Writing Info.plist... done!
+/Applications/Xcode_16.4.app/Contents/Developer/usr/bin/make -C /Users/runner/work/MegaSuper/MegaSuper/dpf/dgl opengl
+Compiling DistrhoPluginMain.cpp (AU)
+Compiling DistrhoUIMain.cpp (AU)
+Compiling DistrhoUI_macOS.mm (Sigil)
+Compiling src/Application.cpp
+Compiling src/ApplicationPrivateData.cpp
+Compiling DistrhoPluginMain.cpp (EXPORT)
+Compiling src/Color.cpp
+Compiling DistrhoUIMain.cpp (EXPORT)
+Compiling src/EventHandlers.cpp
+Compiling DistrhoPluginMain.cpp (VST3)
+Compiling src/Geometry.cpp
+Compiling DistrhoUIMain.cpp (VST3)
+Compiling src/ImageBase.cpp
+Compiling src/ImageBaseWidgets.cpp
+Compiling src/Layout.cpp
+Compiling src/Resources.cpp
+Compiling src/SubWidget.cpp
+Compiling src/SubWidgetPrivateData.cpp
+Compiling src/TopLevelWidget.cpp
+Compiling src/TopLevelWidgetPrivateData.cpp
+Compiling src/Widget.cpp
+Compiling src/WidgetPrivateData.cpp
+Compiling src/Window.cpp
+Compiling src/WindowPrivateData.cpp
+Compiling src/OpenGL.cpp (OpenGL variant)
+Compiling src/OpenGL2.cpp (OpenGL variant)
+Compiling src/NanoVG.cpp (OpenGL variant)
+Compiling src/pugl.mm (OpenGL variant)
+Creating libdgl-opengl.a
+Creating AU component for Sigil
+Creating export tool for Sigil
+Creating VST3 plugin for Sigil
+cd build/bin-mac-arm64/Sigil.component/Contents && ( /Users/runner/work/MegaSuper/MegaSuper/fx/build/obj-mac-arm64/Sigil/export "Sigil" || touch Info.plist )
+/bin/sh: /Users/runner/work/MegaSuper/MegaSuper/fx/build/obj-mac-arm64/Sigil/export: Bad CPU type in executable
+/Applications/Xcode_16.4.app/Contents/Developer/usr/bin/make -C /Users/runner/work/MegaSuper/MegaSuper/dpf/dgl opengl
+Compiling DistrhoPluginMain.cpp (AU)
+Compiling DistrhoUIMain.cpp (AU)
+Compiling DistrhoUI_macOS.mm (Sigil)
+Compiling src/Application.cpp
+Compiling src/ApplicationPrivateData.cpp
+Compiling DistrhoPluginMain.cpp (EXPORT)
+Compiling src/Color.cpp
+Compiling DistrhoUIMain.cpp (EXPORT)
+Compiling src/EventHandlers.cpp
+Compiling src/Geometry.cpp
+Compiling src/ImageBase.cpp
+Compiling DistrhoPluginMain.cpp (VST3)
+Compiling DistrhoUIMain.cpp (VST3)
+Compiling src/ImageBaseWidgets.cpp
+Compiling src/Layout.cpp
+Compiling src/Resources.cpp
+Compiling src/SubWidget.cpp
+Compiling src/SubWidgetPrivateData.cpp
+Compiling src/TopLevelWidget.cpp
+Compiling src/TopLevelWidgetPrivateData.cpp
+Compiling src/Widget.cpp
+Compiling src/WidgetPrivateData.cpp
+Compiling src/Window.cpp
+Compiling src/WindowPrivateData.cpp
+Compiling src/OpenGL.cpp (OpenGL variant)
+Compiling src/OpenGL2.cpp (OpenGL variant)
+Compiling src/NanoVG.cpp (OpenGL variant)
+Compiling src/pugl.mm (OpenGL variant)
+Creating libdgl-opengl.a
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ranlib: file: ../build/libdgl-opengl.a(ImageBaseWidgets.cpp.o) has no symbols
+Creating AU component for Sigil
+Creating export tool for Sigil
+Creating VST3 plugin for Sigil
+cd build/bin-mac-x86_64/Sigil.component/Contents && ( /Users/runner/work/MegaSuper/MegaSuper/fx/build/obj-mac-x86_64/Sigil/export "Sigil" || touch Info.plist )
+[dpf] Unknown license string 'Made for you'
+Writing Info.plist... done!
+/Applications/Xcode_16.4.app/Contents/Developer/usr/bin/make -C /Users/runner/work/MegaSuper/MegaSuper/dpf/dgl opengl
+Compiling DistrhoUIMain.cpp (AU)
+Compiling DistrhoUI_macOS.mm (Siren)
+Compiling DistrhoPluginMain.cpp (AU)
+Compiling src/Application.cpp
+Compiling src/ApplicationPrivateData.cpp
+Compiling DistrhoPluginMain.cpp (EXPORT)
+Compiling src/Color.cpp
+Compiling DistrhoUIMain.cpp (EXPORT)
+Compiling DistrhoPluginMain.cpp (VST3)
+Compiling src/EventHandlers.cpp
+Compiling DistrhoUIMain.cpp (VST3)
+Compiling src/Geometry.cpp
+Compiling src/ImageBase.cpp
+Compiling src/ImageBaseWidgets.cpp
+Compiling src/Layout.cpp
+Compiling src/Resources.cpp
+Compiling src/SubWidget.cpp
+Compiling src/SubWidgetPrivateData.cpp
+Compiling src/TopLevelWidget.cpp
+Compiling src/TopLevelWidgetPrivateData.cpp
+Compiling src/Widget.cpp
+Compiling src/WidgetPrivateData.cpp
+Compiling src/Window.cpp
+Compiling src/WindowPrivateData.cpp
+Compiling src/OpenGL.cpp (OpenGL variant)
+Compiling src/OpenGL2.cpp (OpenGL variant)
+Compiling src/NanoVG.cpp (OpenGL variant)
+Compiling src/pugl.mm (OpenGL variant)
+Creating libdgl-opengl.a
+Creating AU component for Siren
+Creating export tool for Siren
+Creating VST3 plugin for Siren
+cd build/bin-mac-arm64/Siren.component/Contents && ( /Users/runner/work/MegaSuper/MegaSuper/fx/build/obj-mac-arm64/Siren/export "Siren" || touch Info.plist )
+/bin/sh: /Users/runner/work/MegaSuper/MegaSuper/fx/build/obj-mac-arm64/Siren/export: Bad CPU type in executable
+/Applications/Xcode_16.4.app/Contents/Developer/usr/bin/make -C /Users/runner/work/MegaSuper/MegaSuper/dpf/dgl opengl
+Compiling DistrhoPluginMain.cpp (AU)
+Compiling DistrhoUI_macOS.mm (Siren)
+Compiling DistrhoUIMain.cpp (AU)
+Compiling src/Application.cpp
+Compiling src/ApplicationPrivateData.cpp
+Compiling DistrhoPluginMain.cpp (EXPORT)
+Compiling src/Color.cpp
+Compiling DistrhoUIMain.cpp (EXPORT)
+Compiling src/EventHandlers.cpp
+Compiling src/Geometry.cpp
+Compiling src/ImageBase.cpp
+Compiling DistrhoPluginMain.cpp (VST3)
+Compiling src/ImageBaseWidgets.cpp
+Compiling src/Layout.cpp
+Compiling src/Resources.cpp
+Compiling src/SubWidget.cpp
+Compiling src/SubWidgetPrivateData.cpp
+Compiling DistrhoUIMain.cpp (VST3)
+Compiling src/TopLevelWidget.cpp
+Compiling src/TopLevelWidgetPrivateData.cpp
+Compiling src/Widget.cpp
+Compiling src/WidgetPrivateData.cpp
+Compiling src/Window.cpp
+Compiling src/WindowPrivateData.cpp
+Compiling src/OpenGL.cpp (OpenGL variant)
+Compiling src/OpenGL2.cpp (OpenGL variant)
+Compiling src/NanoVG.cpp (OpenGL variant)
+Compiling src/pugl.mm (OpenGL variant)
+Creating libdgl-opengl.a
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ranlib: file: ../build/libdgl-opengl.a(ImageBaseWidgets.cpp.o) has no symbols
+Creating AU component for Siren
+Creating export tool for Siren
+Creating VST3 plugin for Siren
+cd build/bin-mac-x86_64/Siren.component/Contents && ( /Users/runner/work/MegaSuper/MegaSuper/fx/build/obj-mac-x86_64/Siren/export "Siren" || touch Info.plist )
+[dpf] Unknown license string 'Made for you'
+Writing Info.plist... done!
+/Applications/Xcode_16.4.app/Contents/Developer/usr/bin/make -C /Users/runner/work/MegaSuper/MegaSuper/dpf/dgl opengl
+Compiling DistrhoUIMain.cpp (AU)
+Compiling DistrhoPluginMain.cpp (AU)
+Compiling DistrhoUI_macOS.mm (Wraith)
+Compiling src/Application.cpp
+Compiling src/ApplicationPrivateData.cpp
+Compiling src/Color.cpp
+Compiling DistrhoPluginMain.cpp (EXPORT)
+Compiling src/EventHandlers.cpp
+Compiling DistrhoUIMain.cpp (EXPORT)
+Compiling src/Geometry.cpp
+Compiling src/ImageBase.cpp
+Compiling src/ImageBaseWidgets.cpp
+Compiling src/Layout.cpp
+Compiling DistrhoPluginMain.cpp (VST3)
+Compiling DistrhoUIMain.cpp (VST3)
+Compiling src/Resources.cpp
+Compiling src/SubWidget.cpp
+Compiling src/SubWidgetPrivateData.cpp
+Compiling src/TopLevelWidget.cpp
+Compiling src/TopLevelWidgetPrivateData.cpp
+Compiling src/Widget.cpp
+Compiling src/WidgetPrivateData.cpp
+Compiling src/Window.cpp
+Compiling src/WindowPrivateData.cpp
+Compiling src/OpenGL.cpp (OpenGL variant)
+Compiling src/OpenGL2.cpp (OpenGL variant)
+Compiling src/NanoVG.cpp (OpenGL variant)
+Compiling src/pugl.mm (OpenGL variant)
+Creating libdgl-opengl.a
+Creating AU component for Wraith
+Creating export tool for Wraith
+Creating VST3 plugin for Wraith
+cd build/bin-mac-arm64/Wraith.component/Contents && ( /Users/runner/work/MegaSuper/MegaSuper/fx/build/obj-mac-arm64/Wraith/export "Wraith" || touch Info.plist )
+/bin/sh: /Users/runner/work/MegaSuper/MegaSuper/fx/build/obj-mac-arm64/Wraith/export: Bad CPU type in executable
+/Applications/Xcode_16.4.app/Contents/Developer/usr/bin/make -C /Users/runner/work/MegaSuper/MegaSuper/dpf/dgl opengl
+Compiling DistrhoPluginMain.cpp (AU)
+Compiling DistrhoUIMain.cpp (AU)
+Compiling DistrhoUI_macOS.mm (Wraith)
+Compiling src/Application.cpp
+Compiling src/ApplicationPrivateData.cpp
+Compiling src/Color.cpp
+Compiling DistrhoPluginMain.cpp (EXPORT)
+Compiling src/EventHandlers.cpp
+Compiling DistrhoUIMain.cpp (EXPORT)
+Compiling src/Geometry.cpp
+Compiling src/ImageBase.cpp
+Compiling DistrhoPluginMain.cpp (VST3)
+Compiling DistrhoUIMain.cpp (VST3)
+Compiling src/ImageBaseWidgets.cpp
+Compiling src/Layout.cpp
+Compiling src/Resources.cpp
+Compiling src/SubWidget.cpp
+Compiling src/SubWidgetPrivateData.cpp
+Compiling src/TopLevelWidget.cpp
+Compiling src/TopLevelWidgetPrivateData.cpp
+Compiling src/Widget.cpp
+Compiling src/WidgetPrivateData.cpp
+Compiling src/Window.cpp
+Compiling src/WindowPrivateData.cpp
+Compiling src/OpenGL.cpp (OpenGL variant)
+Compiling src/OpenGL2.cpp (OpenGL variant)
+Compiling src/NanoVG.cpp (OpenGL variant)
+Compiling src/pugl.mm (OpenGL variant)
+Creating libdgl-opengl.a
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ranlib: file: ../build/libdgl-opengl.a(ImageBaseWidgets.cpp.o) has no symbols
+Creating AU component for Wraith
+Creating export tool for Wraith
+Creating VST3 plugin for Wraith
+cd build/bin-mac-x86_64/Wraith.component/Contents && ( /Users/runner/work/MegaSuper/MegaSuper/fx/build/obj-mac-x86_64/Wraith/export "Wraith" || touch Info.plist )
+[dpf] Unknown license string 'Made for you'
+Writing Info.plist... done!
+Architectures in the fat file: /Users/runner/work/MegaSuper/MegaSuper/out/MegaSuper for Mac/Plugins/Aegis.component/Contents/MacOS/Aegis are: x86_64 arm64 
+Architectures in the fat file: /Users/runner/work/MegaSuper/MegaSuper/out/MegaSuper for Mac/Plugins/Aegis.vst3/Contents/MacOS/Aegis are: x86_64 arm64 
+Architectures in the fat file: /Users/runner/work/MegaSuper/MegaSuper/out/MegaSuper for Mac/Plugins/Cathedral.component/Contents/MacOS/Cathedral are: x86_64 arm64 
+Architectures in the fat file: /Users/runner/work/MegaSuper/MegaSuper/out/MegaSuper for Mac/Plugins/Cathedral.vst3/Contents/MacOS/Cathedral are: x86_64 arm64 
+Architectures in the fat file: /Users/runner/work/MegaSuper/MegaSuper/out/MegaSuper for Mac/Plugins/Clarion.component/Contents/MacOS/Clarion are: x86_64 arm64 
+Architectures in the fat file: /Users/runner/work/MegaSuper/MegaSuper/out/MegaSuper for Mac/Plugins/Clarion.vst3/Contents/MacOS/Clarion are: x86_64 arm64 
+Architectures in the fat file: /Users/runner/work/MegaSuper/MegaSuper/out/MegaSuper for Mac/Plugins/Covenant.component/Contents/MacOS/Covenant are: x86_64 arm64 
+Architectures in the fat file: /Users/runner/work/MegaSuper/MegaSuper/out/MegaSuper for Mac/Plugins/Covenant.vst3/Contents/MacOS/Covenant are: x86_64 arm64 
+Architectures in the fat file: /Users/runner/work/MegaSuper/MegaSuper/out/MegaSuper for Mac/Plugins/Forge.component/Contents/MacOS/Forge are: x86_64 arm64 
+Architectures in the fat file: /Users/runner/work/MegaSuper/MegaSuper/out/MegaSuper for Mac/Plugins/Forge.vst3/Contents/MacOS/Forge are: x86_64 arm64 
+Architectures in the fat file: /Users/runner/work/MegaSuper/MegaSuper/out/MegaSuper for Mac/Plugins/Hydra.component/Contents/MacOS/Hydra are: x86_64 arm64 
+Architectures in the fat file: /Users/runner/work/MegaSuper/MegaSuper/out/MegaSuper for Mac/Plugins/Hydra.vst3/Contents/MacOS/Hydra are: x86_64 arm64 
+Architectures in the fat file: /Users/runner/work/MegaSuper/MegaSuper/out/MegaSuper for Mac/Plugins/Megasynth.component/Contents/MacOS/Megasynth are: x86_64 arm64 
+Architectures in the fat file: /Users/runner/work/MegaSuper/MegaSuper/out/MegaSuper for Mac/Plugins/Megasynth.vst3/Contents/MacOS/Megasynth are: x86_64 arm64 
+Architectures in the fat file: /Users/runner/work/MegaSuper/MegaSuper/out/MegaSuper for Mac/Plugins/Moongate.component/Contents/MacOS/Moongate are: x86_64 arm64 
+Architectures in the fat file: /Users/runner/work/MegaSuper/MegaSuper/out/MegaSuper for Mac/Plugins/Moongate.vst3/Contents/MacOS/Moongate are: x86_64 arm64 
+Architectures in the fat file: /Users/runner/work/MegaSuper/MegaSuper/out/MegaSuper for Mac/Plugins/Relic.component/Contents/MacOS/Relic are: x86_64 arm64 
+Architectures in the fat file: /Users/runner/work/MegaSuper/MegaSuper/out/MegaSuper for Mac/Plugins/Relic.vst3/Contents/MacOS/Relic are: x86_64 arm64 
+Architectures in the fat file: /Users/runner/work/MegaSuper/MegaSuper/out/MegaSuper for Mac/Plugins/Serpent.component/Contents/MacOS/Serpent are: x86_64 arm64 
+Architectures in the fat file: /Users/runner/work/MegaSuper/MegaSuper/out/MegaSuper for Mac/Plugins/Serpent.vst3/Contents/MacOS/Serpent are: x86_64 arm64 
+Architectures in the fat file: /Users/runner/work/MegaSuper/MegaSuper/out/MegaSuper for Mac/Plugins/Sigil.component/Contents/MacOS/Sigil are: x86_64 arm64 
+Architectures in the fat file: /Users/runner/work/MegaSuper/MegaSuper/out/MegaSuper for Mac/Plugins/Sigil.vst3/Contents/MacOS/Sigil are: x86_64 arm64 
+Architectures in the fat file: /Users/runner/work/MegaSuper/MegaSuper/out/MegaSuper for Mac/Plugins/Siren.component/Contents/MacOS/Siren are: x86_64 arm64 
+Architectures in the fat file: /Users/runner/work/MegaSuper/MegaSuper/out/MegaSuper for Mac/Plugins/Siren.vst3/Contents/MacOS/Siren are: x86_64 arm64 
+Architectures in the fat file: /Users/runner/work/MegaSuper/MegaSuper/out/MegaSuper for Mac/Plugins/SoulThief.component/Contents/MacOS/SoulThief are: x86_64 arm64 
+Architectures in the fat file: /Users/runner/work/MegaSuper/MegaSuper/out/MegaSuper for Mac/Plugins/SoulThief.vst3/Contents/MacOS/SoulThief are: x86_64 arm64 
+Architectures in the fat file: /Users/runner/work/MegaSuper/MegaSuper/out/MegaSuper for Mac/Plugins/Wraith.component/Contents/MacOS/Wraith are: x86_64 arm64 
+Architectures in the fat file: /Users/runner/work/MegaSuper/MegaSuper/out/MegaSuper for Mac/Plugins/Wraith.vst3/Contents/MacOS/Wraith are: x86_64 arm64 
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist>
+  <dict>
+    <key>CFBundleExecutable</key>
+    <string>Megasynth</string>
+    <key>CFBundleIconFile</key>
+    <string></string>
+    <key>CFBundleIdentifier</key>
+    <string>megasynth.megasynth</string>
+    <key>CFBundleName</key>
+    <string>Megasynth</string>
+    <key>CFBundleDisplayName</key>
+    <string>Megasynth</string>
+    <key>CFBundlePackageType</key>
+    <string>BNDL</string>
+    <key>CFBundleSignature</key>
+    <string>????</string>
+    <key>CFBundleShortVersionString</key>
+    <string>1.7.0</string>
+    <key>CFBundleVersion</key>
+    <string>1.7.0</string>
+    <key>NSHumanReadableCopyright</key>
+    <string>Free</string>
+    <key>NSHighResolutionCapable</key>
+    <true/>
+    <key>AudioComponents</key>
+    <array>
+      <dict>
+        <key>name</key>
+        <string>Megasynth: Megasynth</string>
+        <key>description</key>
+        <string>Six decades of synths and recorded instruments in one keyboard.</string>
+        <key>factoryFunction</key>
+        <string>PluginAUFactory</string>
+        <key>type</key>
+        <string>aumu</string>
+        <key>subtype</key>
+        <string>MgSy</string>
+        <key>manufacturer</key>
+        <string>Mega</string>
+        <key>version</key>
+        <integer>67328</integer>
+        <key>resourceUsage</key>
+        <dict>
+          <key>network.client</key>
+          <true/>
+          <key>temporary-exception.files.all.read-write</key>
+          <true/>
+        </dict>
+      </dict>
+    </array>
+  </dict>
+</plist>
+Aegis.component
+Aegis.vst3
+Cathedral.component
+Cathedral.vst3
+Clarion.component
+Clarion.vst3
+Covenant.component
+Covenant.vst3
+Forge.component
+Forge.vst3
+Hydra.component
+Hydra.vst3
+Megasynth.component
+Megasynth.vst3
+Moongate.component
+Moongate.vst3
+Relic.component
+Relic.vst3
+Serpent.component
+Serpent.vst3
+Sigil.component
+Sigil.vst3
+Siren.component
+Siren.vst3
+SoulThief.component
+SoulThief.vst3
+Wraith.component
+Wraith.vst3

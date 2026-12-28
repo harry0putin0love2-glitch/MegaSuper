@@ -1,0 +1,6 @@
+Copying Megasynth 5.megalib
+Copying Megasynth 4.megalib
+Copying Megasynth 1.megalib
+Copying Megasynth 2.megalib
+Copying Megasynth 3.megalib
+Done. Open Logic Pro. Megasynth is under Instrument > AU Instruments > Mega.

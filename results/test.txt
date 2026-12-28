@@ -1,0 +1,450 @@
+mac/try.mm:15:8: warning: 'NSOpenGLView' is deprecated: first deprecated in macOS 10.14 - Please use MTKView instead. [-Wdeprecated-declarations]
+   15 | static NSOpenGLView* glIn(NSView* v){ if([v isKindOfClass:[NSOpenGLView class]]) return (NSOpenGLView*)v; for(NSView* q in v.subviews) if(NSOpenGLView* r=glIn(q)) return r; return nil; }
+      |        ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSOpenGLView.h:18:12: note: 'NSOpenGLView' has been explicitly marked deprecated here
+   18 | @interface NSOpenGLView : NSView
+      |            ^
+mac/try.mm:15:60: warning: 'NSOpenGLView' is deprecated: first deprecated in macOS 10.14 - Please use MTKView instead. [-Wdeprecated-declarations]
+   15 | static NSOpenGLView* glIn(NSView* v){ if([v isKindOfClass:[NSOpenGLView class]]) return (NSOpenGLView*)v; for(NSView* q in v.subviews) if(NSOpenGLView* r=glIn(q)) return r; return nil; }
+      |                                                            ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSOpenGLView.h:18:12: note: 'NSOpenGLView' has been explicitly marked deprecated here
+   18 | @interface NSOpenGLView : NSView
+      |            ^
+mac/try.mm:15:90: warning: 'NSOpenGLView' is deprecated: first deprecated in macOS 10.14 - Please use MTKView instead. [-Wdeprecated-declarations]
+   15 | static NSOpenGLView* glIn(NSView* v){ if([v isKindOfClass:[NSOpenGLView class]]) return (NSOpenGLView*)v; for(NSView* q in v.subviews) if(NSOpenGLView* r=glIn(q)) return r; return nil; }
+      |                                                                                          ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSOpenGLView.h:18:12: note: 'NSOpenGLView' has been explicitly marked deprecated here
+   18 | @interface NSOpenGLView : NSView
+      |            ^
+mac/try.mm:15:139: warning: 'NSOpenGLView' is deprecated: first deprecated in macOS 10.14 - Please use MTKView instead. [-Wdeprecated-declarations]
+   15 | static NSOpenGLView* glIn(NSView* v){ if([v isKindOfClass:[NSOpenGLView class]]) return (NSOpenGLView*)v; for(NSView* q in v.subviews) if(NSOpenGLView* r=glIn(q)) return r; return nil; }
+      |                                                                                                                                           ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSOpenGLView.h:18:12: note: 'NSOpenGLView' has been explicitly marked deprecated here
+   18 | @interface NSOpenGLView : NSView
+      |            ^
+mac/try.mm:34:3: warning: 'NSOpenGLView' is deprecated: first deprecated in macOS 10.14 - Please use MTKView instead. [-Wdeprecated-declarations]
+   34 |   NSOpenGLView* G=glIn(V); if(!G||!G.openGLContext){ printf("  FAILED no picture surface\n"); return 1; } [G.openGLContext makeCurrentContext]; NSSize px=[G convertRectToBacking:G.bounds].size; int w=px.width,h=px.height; printf("  drawn by %s, OpenGL %s, %dx%d\n",(const char*)glGetString(GL_RENDERER),(const char*)glGetString(GL_VERSION),w,h); NSBitmapImageRep* I=[[NSBitmapImageRep alloc] initWithBitmapDataPlanes:0 pixelsWide:w pixelsHigh:h bitsPerSample:8 samplesPerPixel:4 hasAlpha:YES isPlanar:NO colorSpaceName:NSDeviceRGBColorSpace bytesPerRow:w*4 bitsPerPixel:32]; std::vector<unsigned char> P((size_t)w*h*4); glPixelStorei(GL_PACK_ALIGNMENT,1); glReadBuffer(GL_FRONT); glReadPixels(0,0,w,h,GL_RGBA,GL_UNSIGNED_BYTE,P.data()); int lo=255,hi=0; for(int y=0;y<h;y++) for(int x=0;x<w;x++){ unsigned char* a=&P[((size_t)(h-1-y)*w+x)*4]; a[3]=255; memcpy(I.bitmapData+((size_t)y*w+x)*4,a,4); int m=(a[0]+a[1]+a[2])/3; lo=std::min(lo,m); hi=std::max(hi,m); } [[I representationUsingType:NSBitmapImageFileTypePNG properties:@{}] writeToFile:[[NSString stringWithUTF8String:v[4]] stringByReplacingOccurrencesOfString:@".png" withString:@" drawn.png"] atomically:YES]; printf("  picture runs from %d to %d\n",lo,hi); if(hi-lo<60){ printf("  FAILED empty picture\n"); } const bool empty=hi-lo<60; [NSOpenGLContext clearCurrentContext];
+      |   ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSOpenGLView.h:18:12: note: 'NSOpenGLView' has been explicitly marked deprecated here
+   18 | @interface NSOpenGLView : NSView
+      |            ^
+mac/try.mm:34:279: warning: 'glGetString' is deprecated: first deprecated in macOS 10.14 - OpenGL API deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings) [-Wdeprecated-declarations]
+   34 |   NSOpenGLView* G=glIn(V); if(!G||!G.openGLContext){ printf("  FAILED no picture surface\n"); return 1; } [G.openGLContext makeCurrentContext]; NSSize px=[G convertRectToBacking:G.bounds].size; int w=px.width,h=px.height; printf("  drawn by %s, OpenGL %s, %dx%d\n",(const char*)glGetString(GL_RENDERER),(const char*)glGetString(GL_VERSION),w,h); NSBitmapImageRep* I=[[NSBitmapImageRep alloc] initWithBitmapDataPlanes:0 pixelsWide:w pixelsHigh:h bitsPerSample:8 samplesPerPixel:4 hasAlpha:YES isPlanar:NO colorSpaceName:NSDeviceRGBColorSpace bytesPerRow:w*4 bitsPerPixel:32]; std::vector<unsigned char> P((size_t)w*h*4); glPixelStorei(GL_PACK_ALIGNMENT,1); glReadBuffer(GL_FRONT); glReadPixels(0,0,w,h,GL_RGBA,GL_UNSIGNED_BYTE,P.data()); int lo=255,hi=0; for(int y=0;y<h;y++) for(int x=0;x<w;x++){ unsigned char* a=&P[((size_t)(h-1-y)*w+x)*4]; a[3]=255; memcpy(I.bitmapData+((size_t)y*w+x)*4,a,4); int m=(a[0]+a[1]+a[2])/3; lo=std::min(lo,m); hi=std::max(hi,m); } [[I representationUsingType:NSBitmapImageFileTypePNG properties:@{}] writeToFile:[[NSString stringWithUTF8String:v[4]] stringByReplacingOccurrencesOfString:@".png" withString:@" drawn.png"] atomically:YES]; printf("  picture runs from %d to %d\n",lo,hi); if(hi-lo<60){ printf("  FAILED empty picture\n"); } const bool empty=hi-lo<60; [NSOpenGLContext clearCurrentContext];
+      |                                                                                                                                                                                                                                                                                       ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/OpenGL.framework/Headers/gl.h:2530:23: note: 'glGetString' has been explicitly marked deprecated here
+ 2530 | extern const GLubyte *glGetString (GLenum name) OPENGL_DEPRECATED(10.0, 10.14);
+      |                       ^
+mac/try.mm:34:317: warning: 'glGetString' is deprecated: first deprecated in macOS 10.14 - OpenGL API deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings) [-Wdeprecated-declarations]
+   34 |   NSOpenGLView* G=glIn(V); if(!G||!G.openGLContext){ printf("  FAILED no picture surface\n"); return 1; } [G.openGLContext makeCurrentContext]; NSSize px=[G convertRectToBacking:G.bounds].size; int w=px.width,h=px.height; printf("  drawn by %s, OpenGL %s, %dx%d\n",(const char*)glGetString(GL_RENDERER),(const char*)glGetString(GL_VERSION),w,h); NSBitmapImageRep* I=[[NSBitmapImageRep alloc] initWithBitmapDataPlanes:0 pixelsWide:w pixelsHigh:h bitsPerSample:8 samplesPerPixel:4 hasAlpha:YES isPlanar:NO colorSpaceName:NSDeviceRGBColorSpace bytesPerRow:w*4 bitsPerPixel:32]; std::vector<unsigned char> P((size_t)w*h*4); glPixelStorei(GL_PACK_ALIGNMENT,1); glReadBuffer(GL_FRONT); glReadPixels(0,0,w,h,GL_RGBA,GL_UNSIGNED_BYTE,P.data()); int lo=255,hi=0; for(int y=0;y<h;y++) for(int x=0;x<w;x++){ unsigned char* a=&P[((size_t)(h-1-y)*w+x)*4]; a[3]=255; memcpy(I.bitmapData+((size_t)y*w+x)*4,a,4); int m=(a[0]+a[1]+a[2])/3; lo=std::min(lo,m); hi=std::max(hi,m); } [[I representationUsingType:NSBitmapImageFileTypePNG properties:@{}] writeToFile:[[NSString stringWithUTF8String:v[4]] stringByReplacingOccurrencesOfString:@".png" withString:@" drawn.png"] atomically:YES]; printf("  picture runs from %d to %d\n",lo,hi); if(hi-lo<60){ printf("  FAILED empty picture\n"); } const bool empty=hi-lo<60; [NSOpenGLContext clearCurrentContext];
+      |                                                                                                                                                                                                                                                                                                                             ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/OpenGL.framework/Headers/gl.h:2530:23: note: 'glGetString' has been explicitly marked deprecated here
+ 2530 | extern const GLubyte *glGetString (GLenum name) OPENGL_DEPRECATED(10.0, 10.14);
+      |                       ^
+mac/try.mm:34:621: warning: 'glPixelStorei' is deprecated: first deprecated in macOS 10.14 - OpenGL API deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings) [-Wdeprecated-declarations]
+   34 |   NSOpenGLView* G=glIn(V); if(!G||!G.openGLContext){ printf("  FAILED no picture surface\n"); return 1; } [G.openGLContext makeCurrentContext]; NSSize px=[G convertRectToBacking:G.bounds].size; int w=px.width,h=px.height; printf("  drawn by %s, OpenGL %s, %dx%d\n",(const char*)glGetString(GL_RENDERER),(const char*)glGetString(GL_VERSION),w,h); NSBitmapImageRep* I=[[NSBitmapImageRep alloc] initWithBitmapDataPlanes:0 pixelsWide:w pixelsHigh:h bitsPerSample:8 samplesPerPixel:4 hasAlpha:YES isPlanar:NO colorSpaceName:NSDeviceRGBColorSpace bytesPerRow:w*4 bitsPerPixel:32]; std::vector<unsigned char> P((size_t)w*h*4); glPixelStorei(GL_PACK_ALIGNMENT,1); glReadBuffer(GL_FRONT); glReadPixels(0,0,w,h,GL_RGBA,GL_UNSIGNED_BYTE,P.data()); int lo=255,hi=0; for(int y=0;y<h;y++) for(int x=0;x<w;x++){ unsigned char* a=&P[((size_t)(h-1-y)*w+x)*4]; a[3]=255; memcpy(I.bitmapData+((size_t)y*w+x)*4,a,4); int m=(a[0]+a[1]+a[2])/3; lo=std::min(lo,m); hi=std::max(hi,m); } [[I representationUsingType:NSBitmapImageFileTypePNG properties:@{}] writeToFile:[[NSString stringWithUTF8String:v[4]] stringByReplacingOccurrencesOfString:@".png" withString:@" drawn.png"] atomically:YES]; printf("  picture runs from %d to %d\n",lo,hi); if(hi-lo<60){ printf("  FAILED empty picture\n"); } const bool empty=hi-lo<60; [NSOpenGLContext clearCurrentContext];
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/OpenGL.framework/Headers/gl.h:2610:13: note: 'glPixelStorei' has been explicitly marked deprecated here
+ 2610 | extern void glPixelStorei (GLenum pname, GLint param) OPENGL_DEPRECATED(10.0, 10.14);
+      |             ^
+mac/try.mm:34:657: warning: 'glReadBuffer' is deprecated: first deprecated in macOS 10.14 - OpenGL API deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings) [-Wdeprecated-declarations]
+   34 |   NSOpenGLView* G=glIn(V); if(!G||!G.openGLContext){ printf("  FAILED no picture surface\n"); return 1; } [G.openGLContext makeCurrentContext]; NSSize px=[G convertRectToBacking:G.bounds].size; int w=px.width,h=px.height; printf("  drawn by %s, OpenGL %s, %dx%d\n",(const char*)glGetString(GL_RENDERER),(const char*)glGetString(GL_VERSION),w,h); NSBitmapImageRep* I=[[NSBitmapImageRep alloc] initWithBitmapDataPlanes:0 pixelsWide:w pixelsHigh:h bitsPerSample:8 samplesPerPixel:4 hasAlpha:YES isPlanar:NO colorSpaceName:NSDeviceRGBColorSpace bytesPerRow:w*4 bitsPerPixel:32]; std::vector<unsigned char> P((size_t)w*h*4); glPixelStorei(GL_PACK_ALIGNMENT,1); glReadBuffer(GL_FRONT); glReadPixels(0,0,w,h,GL_RGBA,GL_UNSIGNED_BYTE,P.data()); int lo=255,hi=0; for(int y=0;y<h;y++) for(int x=0;x<w;x++){ unsigned char* a=&P[((size_t)(h-1-y)*w+x)*4]; a[3]=255; memcpy(I.bitmapData+((size_t)y*w+x)*4,a,4); int m=(a[0]+a[1]+a[2])/3; lo=std::min(lo,m); hi=std::max(hi,m); } [[I representationUsingType:NSBitmapImageFileTypePNG properties:@{}] writeToFile:[[NSString stringWithUTF8String:v[4]] stringByReplacingOccurrencesOfString:@".png" withString:@" drawn.png"] atomically:YES]; printf("  picture runs from %d to %d\n",lo,hi); if(hi-lo<60){ printf("  FAILED empty picture\n"); } const bool empty=hi-lo<60; [NSOpenGLContext clearCurrentContext];
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/OpenGL.framework/Headers/gl.h:2651:13: note: 'glReadBuffer' has been explicitly marked deprecated here
+ 2651 | extern void glReadBuffer (GLenum mode) OPENGL_DEPRECATED(10.0, 10.14);
+      |             ^
+mac/try.mm:34:681: warning: 'glReadPixels' is deprecated: first deprecated in macOS 10.14 - OpenGL API deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings) [-Wdeprecated-declarations]
+   34 |   NSOpenGLView* G=glIn(V); if(!G||!G.openGLContext){ printf("  FAILED no picture surface\n"); return 1; } [G.openGLContext makeCurrentContext]; NSSize px=[G convertRectToBacking:G.bounds].size; int w=px.width,h=px.height; printf("  drawn by %s, OpenGL %s, %dx%d\n",(const char*)glGetString(GL_RENDERER),(const char*)glGetString(GL_VERSION),w,h); NSBitmapImageRep* I=[[NSBitmapImageRep alloc] initWithBitmapDataPlanes:0 pixelsWide:w pixelsHigh:h bitsPerSample:8 samplesPerPixel:4 hasAlpha:YES isPlanar:NO colorSpaceName:NSDeviceRGBColorSpace bytesPerRow:w*4 bitsPerPixel:32]; std::vector<unsigned char> P((size_t)w*h*4); glPixelStorei(GL_PACK_ALIGNMENT,1); glReadBuffer(GL_FRONT); glReadPixels(0,0,w,h,GL_RGBA,GL_UNSIGNED_BYTE,P.data()); int lo=255,hi=0; for(int y=0;y<h;y++) for(int x=0;x<w;x++){ unsigned char* a=&P[((size_t)(h-1-y)*w+x)*4]; a[3]=255; memcpy(I.bitmapData+((size_t)y*w+x)*4,a,4); int m=(a[0]+a[1]+a[2])/3; lo=std::min(lo,m); hi=std::max(hi,m); } [[I representationUsingType:NSBitmapImageFileTypePNG properties:@{}] writeToFile:[[NSString stringWithUTF8String:v[4]] stringByReplacingOccurrencesOfString:@".png" withString:@" drawn.png"] atomically:YES]; printf("  picture runs from %d to %d\n",lo,hi); if(hi-lo<60){ printf("  FAILED empty picture\n"); } const bool empty=hi-lo<60; [NSOpenGLContext clearCurrentContext];
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/OpenGL.framework/Headers/gl.h:2652:13: note: 'glReadPixels' has been explicitly marked deprecated here
+ 2652 | extern void glReadPixels (GLint x, GLint y, GLsizei width, GLsizei height, GLenum format, GLenum type, GLvoid *pixels) OPENGL_DEPRECATED(10.0, 10.14);
+      |             ^
+mac/try.mm:34:1299: warning: 'NSOpenGLContext' is deprecated: first deprecated in macOS 10.14 - Please use Metal or MetalKit. [-Wdeprecated-declarations]
+   34 |   NSOpenGLView* G=glIn(V); if(!G||!G.openGLContext){ printf("  FAILED no picture surface\n"); return 1; } [G.openGLContext makeCurrentContext]; NSSize px=[G convertRectToBacking:G.bounds].size; int w=px.width,h=px.height; printf("  drawn by %s, OpenGL %s, %dx%d\n",(const char*)glGetString(GL_RENDERER),(const char*)glGetString(GL_VERSION),w,h); NSBitmapImageRep* I=[[NSBitmapImageRep alloc] initWithBitmapDataPlanes:0 pixelsWide:w pixelsHigh:h bitsPerSample:8 samplesPerPixel:4 hasAlpha:YES isPlanar:NO colorSpaceName:NSDeviceRGBColorSpace bytesPerRow:w*4 bitsPerPixel:32]; std::vector<unsigned char> P((size_t)w*h*4); glPixelStorei(GL_PACK_ALIGNMENT,1); glReadBuffer(GL_FRONT); glReadPixels(0,0,w,h,GL_RGBA,GL_UNSIGNED_BYTE,P.data()); int lo=255,hi=0; for(int y=0;y<h;y++) for(int x=0;x<w;x++){ unsigned char* a=&P[((size_t)(h-1-y)*w+x)*4]; a[3]=255; memcpy(I.bitmapData+((size_t)y*w+x)*4,a,4); int m=(a[0]+a[1]+a[2])/3; lo=std::min(lo,m); hi=std::max(hi,m); } [[I representationUsingType:NSBitmapImageFileTypePNG properties:@{}] writeToFile:[[NSString stringWithUTF8String:v[4]] stringByReplacingOccurrencesOfString:@".png" withString:@" drawn.png"] atomically:YES]; printf("  picture runs from %d to %d\n",lo,hi); if(hi-lo<60){ printf("  FAILED empty picture\n"); } const bool empty=hi-lo<60; [NSOpenGLContext clearCurrentContext];
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSOpenGL.h:184:12: note: 'NSOpenGLContext' has been explicitly marked deprecated here
+  184 | @interface NSOpenGLContext : NSObject <NSLocking>
+      |            ^
+11 warnings generated.
+mac/try.mm:15:8: warning: 'NSOpenGLView' is deprecated: first deprecated in macOS 10.14 - Please use MTKView instead. [-Wdeprecated-declarations]
+   15 | static NSOpenGLView* glIn(NSView* v){ if([v isKindOfClass:[NSOpenGLView class]]) return (NSOpenGLView*)v; for(NSView* q in v.subviews) if(NSOpenGLView* r=glIn(q)) return r; return nil; }
+      |        ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSOpenGLView.h:18:12: note: 'NSOpenGLView' has been explicitly marked deprecated here
+   18 | @interface NSOpenGLView : NSView
+      |            ^
+mac/try.mm:15:60: warning: 'NSOpenGLView' is deprecated: first deprecated in macOS 10.14 - Please use MTKView instead. [-Wdeprecated-declarations]
+   15 | static NSOpenGLView* glIn(NSView* v){ if([v isKindOfClass:[NSOpenGLView class]]) return (NSOpenGLView*)v; for(NSView* q in v.subviews) if(NSOpenGLView* r=glIn(q)) return r; return nil; }
+      |                                                            ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSOpenGLView.h:18:12: note: 'NSOpenGLView' has been explicitly marked deprecated here
+   18 | @interface NSOpenGLView : NSView
+      |            ^
+mac/try.mm:15:90: warning: 'NSOpenGLView' is deprecated: first deprecated in macOS 10.14 - Please use MTKView instead. [-Wdeprecated-declarations]
+   15 | static NSOpenGLView* glIn(NSView* v){ if([v isKindOfClass:[NSOpenGLView class]]) return (NSOpenGLView*)v; for(NSView* q in v.subviews) if(NSOpenGLView* r=glIn(q)) return r; return nil; }
+      |                                                                                          ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSOpenGLView.h:18:12: note: 'NSOpenGLView' has been explicitly marked deprecated here
+   18 | @interface NSOpenGLView : NSView
+      |            ^
+mac/try.mm:15:139: warning: 'NSOpenGLView' is deprecated: first deprecated in macOS 10.14 - Please use MTKView instead. [-Wdeprecated-declarations]
+   15 | static NSOpenGLView* glIn(NSView* v){ if([v isKindOfClass:[NSOpenGLView class]]) return (NSOpenGLView*)v; for(NSView* q in v.subviews) if(NSOpenGLView* r=glIn(q)) return r; return nil; }
+      |                                                                                                                                           ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSOpenGLView.h:18:12: note: 'NSOpenGLView' has been explicitly marked deprecated here
+   18 | @interface NSOpenGLView : NSView
+      |            ^
+mac/try.mm:34:3: warning: 'NSOpenGLView' is deprecated: first deprecated in macOS 10.14 - Please use MTKView instead. [-Wdeprecated-declarations]
+   34 |   NSOpenGLView* G=glIn(V); if(!G||!G.openGLContext){ printf("  FAILED no picture surface\n"); return 1; } [G.openGLContext makeCurrentContext]; NSSize px=[G convertRectToBacking:G.bounds].size; int w=px.width,h=px.height; printf("  drawn by %s, OpenGL %s, %dx%d\n",(const char*)glGetString(GL_RENDERER),(const char*)glGetString(GL_VERSION),w,h); NSBitmapImageRep* I=[[NSBitmapImageRep alloc] initWithBitmapDataPlanes:0 pixelsWide:w pixelsHigh:h bitsPerSample:8 samplesPerPixel:4 hasAlpha:YES isPlanar:NO colorSpaceName:NSDeviceRGBColorSpace bytesPerRow:w*4 bitsPerPixel:32]; std::vector<unsigned char> P((size_t)w*h*4); glPixelStorei(GL_PACK_ALIGNMENT,1); glReadBuffer(GL_FRONT); glReadPixels(0,0,w,h,GL_RGBA,GL_UNSIGNED_BYTE,P.data()); int lo=255,hi=0; for(int y=0;y<h;y++) for(int x=0;x<w;x++){ unsigned char* a=&P[((size_t)(h-1-y)*w+x)*4]; a[3]=255; memcpy(I.bitmapData+((size_t)y*w+x)*4,a,4); int m=(a[0]+a[1]+a[2])/3; lo=std::min(lo,m); hi=std::max(hi,m); } [[I representationUsingType:NSBitmapImageFileTypePNG properties:@{}] writeToFile:[[NSString stringWithUTF8String:v[4]] stringByReplacingOccurrencesOfString:@".png" withString:@" drawn.png"] atomically:YES]; printf("  picture runs from %d to %d\n",lo,hi); if(hi-lo<60){ printf("  FAILED empty picture\n"); } const bool empty=hi-lo<60; [NSOpenGLContext clearCurrentContext];
+      |   ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSOpenGLView.h:18:12: note: 'NSOpenGLView' has been explicitly marked deprecated here
+   18 | @interface NSOpenGLView : NSView
+      |            ^
+mac/try.mm:34:279: warning: 'glGetString' is deprecated: first deprecated in macOS 10.14 - OpenGL API deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings) [-Wdeprecated-declarations]
+   34 |   NSOpenGLView* G=glIn(V); if(!G||!G.openGLContext){ printf("  FAILED no picture surface\n"); return 1; } [G.openGLContext makeCurrentContext]; NSSize px=[G convertRectToBacking:G.bounds].size; int w=px.width,h=px.height; printf("  drawn by %s, OpenGL %s, %dx%d\n",(const char*)glGetString(GL_RENDERER),(const char*)glGetString(GL_VERSION),w,h); NSBitmapImageRep* I=[[NSBitmapImageRep alloc] initWithBitmapDataPlanes:0 pixelsWide:w pixelsHigh:h bitsPerSample:8 samplesPerPixel:4 hasAlpha:YES isPlanar:NO colorSpaceName:NSDeviceRGBColorSpace bytesPerRow:w*4 bitsPerPixel:32]; std::vector<unsigned char> P((size_t)w*h*4); glPixelStorei(GL_PACK_ALIGNMENT,1); glReadBuffer(GL_FRONT); glReadPixels(0,0,w,h,GL_RGBA,GL_UNSIGNED_BYTE,P.data()); int lo=255,hi=0; for(int y=0;y<h;y++) for(int x=0;x<w;x++){ unsigned char* a=&P[((size_t)(h-1-y)*w+x)*4]; a[3]=255; memcpy(I.bitmapData+((size_t)y*w+x)*4,a,4); int m=(a[0]+a[1]+a[2])/3; lo=std::min(lo,m); hi=std::max(hi,m); } [[I representationUsingType:NSBitmapImageFileTypePNG properties:@{}] writeToFile:[[NSString stringWithUTF8String:v[4]] stringByReplacingOccurrencesOfString:@".png" withString:@" drawn.png"] atomically:YES]; printf("  picture runs from %d to %d\n",lo,hi); if(hi-lo<60){ printf("  FAILED empty picture\n"); } const bool empty=hi-lo<60; [NSOpenGLContext clearCurrentContext];
+      |                                                                                                                                                                                                                                                                                       ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/OpenGL.framework/Headers/gl.h:2530:23: note: 'glGetString' has been explicitly marked deprecated here
+ 2530 | extern const GLubyte *glGetString (GLenum name) OPENGL_DEPRECATED(10.0, 10.14);
+      |                       ^
+mac/try.mm:34:317: warning: 'glGetString' is deprecated: first deprecated in macOS 10.14 - OpenGL API deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings) [-Wdeprecated-declarations]
+   34 |   NSOpenGLView* G=glIn(V); if(!G||!G.openGLContext){ printf("  FAILED no picture surface\n"); return 1; } [G.openGLContext makeCurrentContext]; NSSize px=[G convertRectToBacking:G.bounds].size; int w=px.width,h=px.height; printf("  drawn by %s, OpenGL %s, %dx%d\n",(const char*)glGetString(GL_RENDERER),(const char*)glGetString(GL_VERSION),w,h); NSBitmapImageRep* I=[[NSBitmapImageRep alloc] initWithBitmapDataPlanes:0 pixelsWide:w pixelsHigh:h bitsPerSample:8 samplesPerPixel:4 hasAlpha:YES isPlanar:NO colorSpaceName:NSDeviceRGBColorSpace bytesPerRow:w*4 bitsPerPixel:32]; std::vector<unsigned char> P((size_t)w*h*4); glPixelStorei(GL_PACK_ALIGNMENT,1); glReadBuffer(GL_FRONT); glReadPixels(0,0,w,h,GL_RGBA,GL_UNSIGNED_BYTE,P.data()); int lo=255,hi=0; for(int y=0;y<h;y++) for(int x=0;x<w;x++){ unsigned char* a=&P[((size_t)(h-1-y)*w+x)*4]; a[3]=255; memcpy(I.bitmapData+((size_t)y*w+x)*4,a,4); int m=(a[0]+a[1]+a[2])/3; lo=std::min(lo,m); hi=std::max(hi,m); } [[I representationUsingType:NSBitmapImageFileTypePNG properties:@{}] writeToFile:[[NSString stringWithUTF8String:v[4]] stringByReplacingOccurrencesOfString:@".png" withString:@" drawn.png"] atomically:YES]; printf("  picture runs from %d to %d\n",lo,hi); if(hi-lo<60){ printf("  FAILED empty picture\n"); } const bool empty=hi-lo<60; [NSOpenGLContext clearCurrentContext];
+      |                                                                                                                                                                                                                                                                                                                             ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/OpenGL.framework/Headers/gl.h:2530:23: note: 'glGetString' has been explicitly marked deprecated here
+ 2530 | extern const GLubyte *glGetString (GLenum name) OPENGL_DEPRECATED(10.0, 10.14);
+      |                       ^
+mac/try.mm:34:621: warning: 'glPixelStorei' is deprecated: first deprecated in macOS 10.14 - OpenGL API deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings) [-Wdeprecated-declarations]
+   34 |   NSOpenGLView* G=glIn(V); if(!G||!G.openGLContext){ printf("  FAILED no picture surface\n"); return 1; } [G.openGLContext makeCurrentContext]; NSSize px=[G convertRectToBacking:G.bounds].size; int w=px.width,h=px.height; printf("  drawn by %s, OpenGL %s, %dx%d\n",(const char*)glGetString(GL_RENDERER),(const char*)glGetString(GL_VERSION),w,h); NSBitmapImageRep* I=[[NSBitmapImageRep alloc] initWithBitmapDataPlanes:0 pixelsWide:w pixelsHigh:h bitsPerSample:8 samplesPerPixel:4 hasAlpha:YES isPlanar:NO colorSpaceName:NSDeviceRGBColorSpace bytesPerRow:w*4 bitsPerPixel:32]; std::vector<unsigned char> P((size_t)w*h*4); glPixelStorei(GL_PACK_ALIGNMENT,1); glReadBuffer(GL_FRONT); glReadPixels(0,0,w,h,GL_RGBA,GL_UNSIGNED_BYTE,P.data()); int lo=255,hi=0; for(int y=0;y<h;y++) for(int x=0;x<w;x++){ unsigned char* a=&P[((size_t)(h-1-y)*w+x)*4]; a[3]=255; memcpy(I.bitmapData+((size_t)y*w+x)*4,a,4); int m=(a[0]+a[1]+a[2])/3; lo=std::min(lo,m); hi=std::max(hi,m); } [[I representationUsingType:NSBitmapImageFileTypePNG properties:@{}] writeToFile:[[NSString stringWithUTF8String:v[4]] stringByReplacingOccurrencesOfString:@".png" withString:@" drawn.png"] atomically:YES]; printf("  picture runs from %d to %d\n",lo,hi); if(hi-lo<60){ printf("  FAILED empty picture\n"); } const bool empty=hi-lo<60; [NSOpenGLContext clearCurrentContext];
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/OpenGL.framework/Headers/gl.h:2610:13: note: 'glPixelStorei' has been explicitly marked deprecated here
+ 2610 | extern void glPixelStorei (GLenum pname, GLint param) OPENGL_DEPRECATED(10.0, 10.14);
+      |             ^
+mac/try.mm:34:657: warning: 'glReadBuffer' is deprecated: first deprecated in macOS 10.14 - OpenGL API deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings) [-Wdeprecated-declarations]
+   34 |   NSOpenGLView* G=glIn(V); if(!G||!G.openGLContext){ printf("  FAILED no picture surface\n"); return 1; } [G.openGLContext makeCurrentContext]; NSSize px=[G convertRectToBacking:G.bounds].size; int w=px.width,h=px.height; printf("  drawn by %s, OpenGL %s, %dx%d\n",(const char*)glGetString(GL_RENDERER),(const char*)glGetString(GL_VERSION),w,h); NSBitmapImageRep* I=[[NSBitmapImageRep alloc] initWithBitmapDataPlanes:0 pixelsWide:w pixelsHigh:h bitsPerSample:8 samplesPerPixel:4 hasAlpha:YES isPlanar:NO colorSpaceName:NSDeviceRGBColorSpace bytesPerRow:w*4 bitsPerPixel:32]; std::vector<unsigned char> P((size_t)w*h*4); glPixelStorei(GL_PACK_ALIGNMENT,1); glReadBuffer(GL_FRONT); glReadPixels(0,0,w,h,GL_RGBA,GL_UNSIGNED_BYTE,P.data()); int lo=255,hi=0; for(int y=0;y<h;y++) for(int x=0;x<w;x++){ unsigned char* a=&P[((size_t)(h-1-y)*w+x)*4]; a[3]=255; memcpy(I.bitmapData+((size_t)y*w+x)*4,a,4); int m=(a[0]+a[1]+a[2])/3; lo=std::min(lo,m); hi=std::max(hi,m); } [[I representationUsingType:NSBitmapImageFileTypePNG properties:@{}] writeToFile:[[NSString stringWithUTF8String:v[4]] stringByReplacingOccurrencesOfString:@".png" withString:@" drawn.png"] atomically:YES]; printf("  picture runs from %d to %d\n",lo,hi); if(hi-lo<60){ printf("  FAILED empty picture\n"); } const bool empty=hi-lo<60; [NSOpenGLContext clearCurrentContext];
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/OpenGL.framework/Headers/gl.h:2651:13: note: 'glReadBuffer' has been explicitly marked deprecated here
+ 2651 | extern void glReadBuffer (GLenum mode) OPENGL_DEPRECATED(10.0, 10.14);
+      |             ^
+mac/try.mm:34:681: warning: 'glReadPixels' is deprecated: first deprecated in macOS 10.14 - OpenGL API deprecated. (Define GL_SILENCE_DEPRECATION to silence these warnings) [-Wdeprecated-declarations]
+   34 |   NSOpenGLView* G=glIn(V); if(!G||!G.openGLContext){ printf("  FAILED no picture surface\n"); return 1; } [G.openGLContext makeCurrentContext]; NSSize px=[G convertRectToBacking:G.bounds].size; int w=px.width,h=px.height; printf("  drawn by %s, OpenGL %s, %dx%d\n",(const char*)glGetString(GL_RENDERER),(const char*)glGetString(GL_VERSION),w,h); NSBitmapImageRep* I=[[NSBitmapImageRep alloc] initWithBitmapDataPlanes:0 pixelsWide:w pixelsHigh:h bitsPerSample:8 samplesPerPixel:4 hasAlpha:YES isPlanar:NO colorSpaceName:NSDeviceRGBColorSpace bytesPerRow:w*4 bitsPerPixel:32]; std::vector<unsigned char> P((size_t)w*h*4); glPixelStorei(GL_PACK_ALIGNMENT,1); glReadBuffer(GL_FRONT); glReadPixels(0,0,w,h,GL_RGBA,GL_UNSIGNED_BYTE,P.data()); int lo=255,hi=0; for(int y=0;y<h;y++) for(int x=0;x<w;x++){ unsigned char* a=&P[((size_t)(h-1-y)*w+x)*4]; a[3]=255; memcpy(I.bitmapData+((size_t)y*w+x)*4,a,4); int m=(a[0]+a[1]+a[2])/3; lo=std::min(lo,m); hi=std::max(hi,m); } [[I representationUsingType:NSBitmapImageFileTypePNG properties:@{}] writeToFile:[[NSString stringWithUTF8String:v[4]] stringByReplacingOccurrencesOfString:@".png" withString:@" drawn.png"] atomically:YES]; printf("  picture runs from %d to %d\n",lo,hi); if(hi-lo<60){ printf("  FAILED empty picture\n"); } const bool empty=hi-lo<60; [NSOpenGLContext clearCurrentContext];
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/OpenGL.framework/Headers/gl.h:2652:13: note: 'glReadPixels' has been explicitly marked deprecated here
+ 2652 | extern void glReadPixels (GLint x, GLint y, GLsizei width, GLsizei height, GLenum format, GLenum type, GLvoid *pixels) OPENGL_DEPRECATED(10.0, 10.14);
+      |             ^
+mac/try.mm:34:1299: warning: 'NSOpenGLContext' is deprecated: first deprecated in macOS 10.14 - Please use Metal or MetalKit. [-Wdeprecated-declarations]
+   34 |   NSOpenGLView* G=glIn(V); if(!G||!G.openGLContext){ printf("  FAILED no picture surface\n"); return 1; } [G.openGLContext makeCurrentContext]; NSSize px=[G convertRectToBacking:G.bounds].size; int w=px.width,h=px.height; printf("  drawn by %s, OpenGL %s, %dx%d\n",(const char*)glGetString(GL_RENDERER),(const char*)glGetString(GL_VERSION),w,h); NSBitmapImageRep* I=[[NSBitmapImageRep alloc] initWithBitmapDataPlanes:0 pixelsWide:w pixelsHigh:h bitsPerSample:8 samplesPerPixel:4 hasAlpha:YES isPlanar:NO colorSpaceName:NSDeviceRGBColorSpace bytesPerRow:w*4 bitsPerPixel:32]; std::vector<unsigned char> P((size_t)w*h*4); glPixelStorei(GL_PACK_ALIGNMENT,1); glReadBuffer(GL_FRONT); glReadPixels(0,0,w,h,GL_RGBA,GL_UNSIGNED_BYTE,P.data()); int lo=255,hi=0; for(int y=0;y<h;y++) for(int x=0;x<w;x++){ unsigned char* a=&P[((size_t)(h-1-y)*w+x)*4]; a[3]=255; memcpy(I.bitmapData+((size_t)y*w+x)*4,a,4); int m=(a[0]+a[1]+a[2])/3; lo=std::min(lo,m); hi=std::max(hi,m); } [[I representationUsingType:NSBitmapImageFileTypePNG properties:@{}] writeToFile:[[NSString stringWithUTF8String:v[4]] stringByReplacingOccurrencesOfString:@".png" withString:@" drawn.png"] atomically:YES]; printf("  picture runs from %d to %d\n",lo,hi); if(hi-lo<60){ printf("  FAILED empty picture\n"); } const bool empty=hi-lo<60; [NSOpenGLContext clearCurrentContext];
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSOpenGL.h:184:12: note: 'NSOpenGLContext' has been explicitly marked deprecated here
+  184 | @interface NSOpenGLContext : NSObject <NSLocking>
+      |            ^
+11 warnings generated.
+aufx NcA1 NeCr  -  Neon Crypt: Serpent De-Esser[dpf] TODO Lookup( 19:kAudioUnitComplexRenderSelect)
+aufx NcB1 NeCr  -  Neon Crypt: Forge Saturator[dpf] TODO Lookup( 19:kAudioUnitComplexRenderSelect)
+aufx NcC1 NeCr  -  Neon Crypt: Sigil EQ[dpf] TODO Lookup( 19:kAudioUnitComplexRenderSelect)
+aufx NcD1 NeCr  -  Neon Crypt: Moongate Filter[dpf] TODO Lookup( 19:kAudioUnitComplexRenderSelect)
+aufx NcE1 NeCr  -  Neon Crypt: Wraith Echo[dpf] TODO Lookup( 19:kAudioUnitComplexRenderSelect)
+aufx NcF1 NeCr  -  Neon Crypt: Cathedral Reverb[dpf] TODO Lookup( 19:kAudioUnitComplexRenderSelect)
+aufx NcG1 NeCr  -  Neon Crypt: Relic Retro[dpf] TODO Lookup( 19:kAudioUnitComplexRenderSelect)
+aufx NcH1 NeCr  -  Neon Crypt: Siren Tune[dpf] TODO Lookup( 19:kAudioUnitComplexRenderSelect)
+aufx NcI1 NeCr  -  Neon Crypt: Clarion Clarity[dpf] TODO Lookup( 19:kAudioUnitComplexRenderSelect)
+aufx NcJ1 NeCr  -  Neon Crypt: Hydra Multiband[dpf] TODO Lookup( 19:kAudioUnitComplexRenderSelect)
+aufx NcK1 NeCr  -  Neon Crypt: Covenant Bus Comp[dpf] TODO Lookup( 19:kAudioUnitComplexRenderSelect)
+aufx NcL1 NeCr  -  Neon Crypt: Aegis Limiter[dpf] TODO Lookup( 19:kAudioUnitComplexRenderSelect)
+aumu MgSy Mega  -  Megasynth: Megasynth[dpf] TODO Lookup( 19:kAudioUnitComplexRenderSelect)
+aumu SoTh Mega  -  Megasynth: Soul Thief[dpf] TODO Lookup( 19:kAudioUnitComplexRenderSelect)
+PASS x86_64 auval Aegis
+[dpf] TODO Lookup( 19:kAudioUnitComplexRenderSelect)
+[dpf] TODO Lookup( 20:kAudioUnitProcessSelect)
+[dpf] TODO Lookup( 21:kAudioUnitProcessMultipleSelect)
+[dpf] TODO Lookup(513:kAudioOutputUnitStartSelect)
+[dpf] TODO Lookup(514:kAudioOutputUnitStopSelect)
+[dpf] TODO Lookup(261:kMusicDeviceStartNoteSelect)
+[dpf] TODO Lookup(262:kMusicDeviceStopNoteSelect)
+[dpf] TODO Lookup(263:kMusicDeviceMIDIEventListSelect)
+[dpf] TODO Lookup(259:kMusicDevicePrepareInstrumentSelect)
+[dpf] TODO Lookup(260:kMusicDeviceReleaseInstrumentSelect)
+  sound: peak 0.250, level -15.1 dB, uses 1.1% of real time
+  ok 1 in, 1 out: -15.1 dB
+  ok 1 in, 1 out, side-chain: -15.1 dB
+  ok 1 in, 2 out: -15.1 dB
+  ok 1 in, 2 out, side-chain: -15.1 dB
+  ok 2 in, 2 out: -15.1 dB
+  ok 2 in, 2 out, side-chain: -15.1 dB
+[dpf] createNextWindow 900 640 1.000000
+  window 900 x 640
+  drawn by Apple Software Renderer, OpenGL 2.1 APPLE-21.1.1, 900x640
+  picture runs from 3 to 255
+  closed cleanly
+PASS x86_64 auval Cathedral
+[dpf] TODO Lookup( 19:kAudioUnitComplexRenderSelect)
+[dpf] TODO Lookup( 20:kAudioUnitProcessSelect)
+[dpf] TODO Lookup( 21:kAudioUnitProcessMultipleSelect)
+[dpf] TODO Lookup(513:kAudioOutputUnitStartSelect)
+[dpf] TODO Lookup(514:kAudioOutputUnitStopSelect)
+[dpf] TODO Lookup(261:kMusicDeviceStartNoteSelect)
+[dpf] TODO Lookup(262:kMusicDeviceStopNoteSelect)
+[dpf] TODO Lookup(263:kMusicDeviceMIDIEventListSelect)
+[dpf] TODO Lookup(259:kMusicDevicePrepareInstrumentSelect)
+[dpf] TODO Lookup(260:kMusicDeviceReleaseInstrumentSelect)
+  sound: peak 0.293, level -15.3 dB, uses 8.4% of real time
+  ok 1 in, 1 out: -18.0 dB
+  ok 1 in, 1 out, side-chain: -18.0 dB
+  ok 1 in, 2 out: -17.4 dB
+  ok 1 in, 2 out, side-chain: -17.4 dB
+  ok 2 in, 2 out: -17.4 dB
+  ok 2 in, 2 out, side-chain: -17.4 dB
+[dpf] createNextWindow 900 640 1.000000
+  window 900 x 640
+  drawn by Apple Software Renderer, OpenGL 2.1 APPLE-21.1.1, 900x640
+  picture runs from 3 to 255
+  closed cleanly
+PASS x86_64 auval Clarion
+[dpf] TODO Lookup( 19:kAudioUnitComplexRenderSelect)
+[dpf] TODO Lookup( 20:kAudioUnitProcessSelect)
+[dpf] TODO Lookup( 21:kAudioUnitProcessMultipleSelect)
+[dpf] TODO Lookup(513:kAudioOutputUnitStartSelect)
+[dpf] TODO Lookup(514:kAudioOutputUnitStopSelect)
+[dpf] TODO Lookup(261:kMusicDeviceStartNoteSelect)
+[dpf] TODO Lookup(262:kMusicDeviceStopNoteSelect)
+[dpf] TODO Lookup(263:kMusicDeviceMIDIEventListSelect)
+[dpf] TODO Lookup(259:kMusicDevicePrepareInstrumentSelect)
+[dpf] TODO Lookup(260:kMusicDeviceReleaseInstrumentSelect)
+  sound: peak 0.249, level -20.3 dB, uses 2.3% of real time
+  ok 1 in, 1 out: -20.2 dB
+  ok 1 in, 1 out, side-chain: -20.2 dB
+  ok 1 in, 2 out: -20.2 dB
+  ok 1 in, 2 out, side-chain: -20.2 dB
+  ok 2 in, 2 out: -20.2 dB
+  ok 2 in, 2 out, side-chain: -20.2 dB
+[dpf] createNextWindow 900 620 1.000000
+  window 900 x 620
+  drawn by Apple Software Renderer, OpenGL 2.1 APPLE-21.1.1, 900x620
+  picture runs from 3 to 255
+  closed cleanly
+PASS x86_64 auval Covenant
+[dpf] TODO Lookup( 19:kAudioUnitComplexRenderSelect)
+[dpf] TODO Lookup( 20:kAudioUnitProcessSelect)
+[dpf] TODO Lookup( 21:kAudioUnitProcessMultipleSelect)
+[dpf] TODO Lookup(513:kAudioOutputUnitStartSelect)
+[dpf] TODO Lookup(514:kAudioOutputUnitStopSelect)
+[dpf] TODO Lookup(261:kMusicDeviceStartNoteSelect)
+[dpf] TODO Lookup(262:kMusicDeviceStopNoteSelect)
+[dpf] TODO Lookup(263:kMusicDeviceMIDIEventListSelect)
+[dpf] TODO Lookup(259:kMusicDevicePrepareInstrumentSelect)
+[dpf] TODO Lookup(260:kMusicDeviceReleaseInstrumentSelect)
+  sound: peak 0.382, level -12.5 dB, uses 1.1% of real time
+  ok 1 in, 1 out: -12.5 dB
+  ok 1 in, 1 out, side-chain: -12.5 dB
+  ok 1 in, 2 out: -12.5 dB
+  ok 1 in, 2 out, side-chain: -12.5 dB
+  ok 2 in, 2 out: -12.5 dB
+  ok 2 in, 2 out, side-chain: -12.5 dB
+[dpf] createNextWindow 900 690 1.000000
+  window 900 x 690
+  drawn by Apple Software Renderer, OpenGL 2.1 APPLE-21.1.1, 900x690
+  picture runs from 3 to 255
+  closed cleanly
+PASS x86_64 auval Forge
+[dpf] TODO Lookup( 19:kAudioUnitComplexRenderSelect)
+[dpf] TODO Lookup( 20:kAudioUnitProcessSelect)
+[dpf] TODO Lookup( 21:kAudioUnitProcessMultipleSelect)
+[dpf] TODO Lookup(513:kAudioOutputUnitStartSelect)
+[dpf] TODO Lookup(514:kAudioOutputUnitStopSelect)
+[dpf] TODO Lookup(261:kMusicDeviceStartNoteSelect)
+[dpf] TODO Lookup(262:kMusicDeviceStopNoteSelect)
+[dpf] TODO Lookup(263:kMusicDeviceMIDIEventListSelect)
+[dpf] TODO Lookup(259:kMusicDevicePrepareInstrumentSelect)
+[dpf] TODO Lookup(260:kMusicDeviceReleaseInstrumentSelect)
+  sound: peak 0.313, level -15.1 dB, uses 1.8% of real time
+  ok 1 in, 1 out: -15.1 dB
+  ok 1 in, 2 out: -15.1 dB
+  ok 2 in, 2 out: -15.1 dB
+[dpf] createNextWindow 900 690 1.000000
+  window 900 x 690
+  drawn by Apple Software Renderer, OpenGL 2.1 APPLE-21.1.1, 900x690
+  picture runs from 3 to 255
+  closed cleanly
+PASS x86_64 auval Hydra
+[dpf] TODO Lookup( 19:kAudioUnitComplexRenderSelect)
+[dpf] TODO Lookup( 20:kAudioUnitProcessSelect)
+[dpf] TODO Lookup( 21:kAudioUnitProcessMultipleSelect)
+[dpf] TODO Lookup(513:kAudioOutputUnitStartSelect)
+[dpf] TODO Lookup(514:kAudioOutputUnitStopSelect)
+[dpf] TODO Lookup(261:kMusicDeviceStartNoteSelect)
+[dpf] TODO Lookup(262:kMusicDeviceStopNoteSelect)
+[dpf] TODO Lookup(263:kMusicDeviceMIDIEventListSelect)
+[dpf] TODO Lookup(259:kMusicDevicePrepareInstrumentSelect)
+[dpf] TODO Lookup(260:kMusicDeviceReleaseInstrumentSelect)
+  sound: peak 0.296, level -22.0 dB, uses 2.8% of real time
+  ok 1 in, 1 out: -22.2 dB
+  ok 1 in, 1 out, side-chain: -22.3 dB
+  ok 1 in, 2 out: -22.3 dB
+  ok 1 in, 2 out, side-chain: -22.2 dB
+  ok 2 in, 2 out: -22.2 dB
+  ok 2 in, 2 out, side-chain: -22.3 dB
+[dpf] createNextWindow 900 740 1.000000
+  window 900 x 740
+  drawn by Apple Software Renderer, OpenGL 2.1 APPLE-21.1.1, 900x740
+  picture runs from 3 to 255
+  closed cleanly
+PASS x86_64 auval Megasynth
+[dpf] TODO Lookup( 19:kAudioUnitComplexRenderSelect)
+[dpf] TODO Lookup( 20:kAudioUnitProcessSelect)
+[dpf] TODO Lookup( 21:kAudioUnitProcessMultipleSelect)
+[dpf] TODO Lookup(513:kAudioOutputUnitStartSelect)
+[dpf] TODO Lookup(514:kAudioOutputUnitStopSelect)
+[dpf] TODO Lookup(261:kMusicDeviceStartNoteSelect)
+[dpf] TODO Lookup(262:kMusicDeviceStopNoteSelect)
+[dpf] TODO Lookup(263:kMusicDeviceMIDIEventListSelect)
+[dpf] TODO Lookup(259:kMusicDevicePrepareInstrumentSelect)
+[dpf] TODO Lookup(260:kMusicDeviceReleaseInstrumentSelect)
+  sound: peak 0.407, level -22.1 dB, uses 11.8% of real time
+[dpf] createNextWindow 1200 760 1.000000
+  window 1200 x 760
+  drawn by Apple Software Renderer, OpenGL 2.1 APPLE-21.1.1, 1200x760
+  picture runs from 2 to 255
+  closed cleanly
+PASS x86_64 auval Moongate
+[dpf] TODO Lookup( 19:kAudioUnitComplexRenderSelect)
+[dpf] TODO Lookup( 20:kAudioUnitProcessSelect)
+[dpf] TODO Lookup( 21:kAudioUnitProcessMultipleSelect)
+[dpf] TODO Lookup(513:kAudioOutputUnitStartSelect)
+[dpf] TODO Lookup(514:kAudioOutputUnitStopSelect)
+[dpf] TODO Lookup(261:kMusicDeviceStartNoteSelect)
+[dpf] TODO Lookup(262:kMusicDeviceStopNoteSelect)
+[dpf] TODO Lookup(263:kMusicDeviceMIDIEventListSelect)
+[dpf] TODO Lookup(259:kMusicDevicePrepareInstrumentSelect)
+[dpf] TODO Lookup(260:kMusicDeviceReleaseInstrumentSelect)
+  sound: peak 0.171, level -18.3 dB, uses 1.7% of real time
+  ok 1 in, 1 out: -18.3 dB
+  ok 1 in, 1 out, side-chain: -18.3 dB
+  ok 1 in, 2 out: -18.3 dB
+  ok 1 in, 2 out, side-chain: -18.3 dB
+  ok 2 in, 2 out: -18.3 dB
+  ok 2 in, 2 out, side-chain: -18.3 dB
+[dpf] createNextWindow 900 640 1.000000
+  window 900 x 640
+  drawn by Apple Software Renderer, OpenGL 2.1 APPLE-21.1.1, 900x640
+  picture runs from 3 to 255
+  closed cleanly
+PASS x86_64 auval Relic
+[dpf] TODO Lookup( 19:kAudioUnitComplexRenderSelect)
+[dpf] TODO Lookup( 20:kAudioUnitProcessSelect)
+[dpf] TODO Lookup( 21:kAudioUnitProcessMultipleSelect)
+[dpf] TODO Lookup(513:kAudioOutputUnitStartSelect)
+[dpf] TODO Lookup(514:kAudioOutputUnitStopSelect)
+[dpf] TODO Lookup(261:kMusicDeviceStartNoteSelect)
+[dpf] TODO Lookup(262:kMusicDeviceStopNoteSelect)
+[dpf] TODO Lookup(263:kMusicDeviceMIDIEventListSelect)
+[dpf] TODO Lookup(259:kMusicDevicePrepareInstrumentSelect)
+[dpf] TODO Lookup(260:kMusicDeviceReleaseInstrumentSelect)
+  sound: peak 0.323, level -13.8 dB, uses 1.3% of real time
+  ok 1 in, 1 out: -13.7 dB
+  ok 1 in, 2 out: -13.7 dB
+  ok 2 in, 2 out: -13.7 dB
+[dpf] createNextWindow 900 660 1.000000
+  window 900 x 660
+  drawn by Apple Software Renderer, OpenGL 2.1 APPLE-21.1.1, 900x660
+  picture runs from 3 to 255
+  closed cleanly
+PASS x86_64 auval Serpent
+[dpf] TODO Lookup( 19:kAudioUnitComplexRenderSelect)
+[dpf] TODO Lookup( 20:kAudioUnitProcessSelect)
+[dpf] TODO Lookup( 21:kAudioUnitProcessMultipleSelect)
+[dpf] TODO Lookup(513:kAudioOutputUnitStartSelect)
+[dpf] TODO Lookup(514:kAudioOutputUnitStopSelect)
+[dpf] TODO Lookup(261:kMusicDeviceStartNoteSelect)
+[dpf] TODO Lookup(262:kMusicDeviceStopNoteSelect)
+[dpf] TODO Lookup(263:kMusicDeviceMIDIEventListSelect)
+[dpf] TODO Lookup(259:kMusicDevicePrepareInstrumentSelect)
+[dpf] TODO Lookup(260:kMusicDeviceReleaseInstrumentSelect)
+  sound: peak 0.250, level -15.1 dB, uses 1.0% of real time
+  ok 1 in, 1 out: -15.1 dB
+  ok 1 in, 1 out, side-chain: -15.1 dB
+  ok 1 in, 2 out: -15.1 dB
+  ok 1 in, 2 out, side-chain: -15.1 dB
+  ok 2 in, 2 out: -15.1 dB
+  ok 2 in, 2 out, side-chain: -15.1 dB
+[dpf] createNextWindow 900 620 1.000000
+  window 900 x 620
+  drawn by Apple Software Renderer, OpenGL 2.1 APPLE-21.1.1, 900x620
+  picture runs from 3 to 255
+  closed cleanly
+PASS x86_64 auval Sigil
+[dpf] TODO Lookup( 19:kAudioUnitComplexRenderSelect)
+[dpf] TODO Lookup( 20:kAudioUnitProcessSelect)
+[dpf] TODO Lookup( 21:kAudioUnitProcessMultipleSelect)
+[dpf] TODO Lookup(513:kAudioOutputUnitStartSelect)
+[dpf] TODO Lookup(514:kAudioOutputUnitStopSelect)
+[dpf] TODO Lookup(261:kMusicDeviceStartNoteSelect)
+[dpf] TODO Lookup(262:kMusicDeviceStopNoteSelect)
+[dpf] TODO Lookup(263:kMusicDeviceMIDIEventListSelect)
+[dpf] TODO Lookup(259:kMusicDevicePrepareInstrumentSelect)
+[dpf] TODO Lookup(260:kMusicDeviceReleaseInstrumentSelect)
+  sound: peak 0.250, level -15.1 dB, uses 0.7% of real time
+  ok 1 in, 1 out: -15.1 dB
+  ok 1 in, 1 out, side-chain: -15.1 dB
+  ok 1 in, 2 out: -15.1 dB
+  ok 1 in, 2 out, side-chain: -15.1 dB
+  ok 2 in, 2 out: -15.1 dB
+  ok 2 in, 2 out, side-chain: -15.1 dB
+[dpf] createNextWindow 1120 830 1.000000
+  window 1120 x 830
+  drawn by Apple Software Renderer, OpenGL 2.1 APPLE-21.1.1, 1120x830
+  picture runs from 3 to 255
+  closed cleanly
+PASS x86_64 auval Siren
+[dpf] TODO Lookup( 19:kAudioUnitComplexRenderSelect)
+[dpf] TODO Lookup( 20:kAudioUnitProcessSelect)
+[dpf] TODO Lookup( 21:kAudioUnitProcessMultipleSelect)
+[dpf] TODO Lookup(513:kAudioOutputUnitStartSelect)
+[dpf] TODO Lookup(514:kAudioOutputUnitStopSelect)
+[dpf] TODO Lookup(261:kMusicDeviceStartNoteSelect)
+[dpf] TODO Lookup(262:kMusicDeviceStopNoteSelect)
+[dpf] TODO Lookup(263:kMusicDeviceMIDIEventListSelect)
+[dpf] TODO Lookup(259:kMusicDevicePrepareInstrumentSelect)
+[dpf] TODO Lookup(260:kMusicDeviceReleaseInstrumentSelect)
+  sound: peak 0.285, level -15.1 dB, uses 0.8% of real time
+  ok 1 in, 1 out: -15.1 dB
+  ok 1 in, 2 out: -15.1 dB
+  ok 2 in, 2 out: -15.1 dB
+[dpf] createNextWindow 900 720 1.000000
+  window 900 x 720
+  drawn by Apple Software Renderer, OpenGL 2.1 APPLE-21.1.1, 900x720
+  picture runs from 3 to 255
+  closed cleanly
+PASS x86_64 auval SoulThief
+[dpf] TODO Lookup( 19:kAudioUnitComplexRenderSelect)
+[dpf] TODO Lookup( 20:kAudioUnitProcessSelect)
+[dpf] TODO Lookup( 21:kAudioUnitProcessMultipleSelect)
+[dpf] TODO Lookup(513:kAudioOutputUnitStartSelect)
+[dpf] TODO Lookup(514:kAudioOutputUnitStopSelect)
+[dpf] TODO Lookup(261:kMusicDeviceStartNoteSelect)
+[dpf] TODO Lookup(262:kMusicDeviceStopNoteSelect)
+[dpf] TODO Lookup(263:kMusicDeviceMIDIEventListSelect)
+[dpf] TODO Lookup(259:kMusicDevicePrepareInstrumentSelect)
+[dpf] TODO Lookup(260:kMusicDeviceReleaseInstrumentSelect)
+  sound: peak 0.779, level -20.6 dB, uses 0.7% of real time
+[dpf] createNextWindow 1200 760 1.000000
+  window 1200 x 760
+  drawn by Apple Software Renderer, OpenGL 2.1 APPLE-21.1.1, 1200x760
+  picture runs from 3 to 255
+  closed cleanly
+PASS x86_64 auval Wraith
+[dpf] TODO Lookup( 19:kAudioUnitComplexRenderSelect)
+[dpf] TODO Lookup( 20:kAudioUnitProcessSelect)
+[dpf] TODO Lookup( 21:kAudioUnitProcessMultipleSelect)
+[dpf] TODO Lookup(513:kAudioOutputUnitStartSelect)
+[dpf] TODO Lookup(514:kAudioOutputUnitStopSelect)
+[dpf] TODO Lookup(261:kMusicDeviceStartNoteSelect)
+[dpf] TODO Lookup(262:kMusicDeviceStopNoteSelect)
+[dpf] TODO Lookup(263:kMusicDeviceMIDIEventListSelect)
+[dpf] TODO Lookup(259:kMusicDevicePrepareInstrumentSelect)
+[dpf] TODO Lookup(260:kMusicDeviceReleaseInstrumentSelect)
+  sound: peak 0.245, level -16.8 dB, uses 1.2% of real time
+  ok 1 in, 1 out: -16.8 dB
+  ok 1 in, 1 out, side-chain: -16.8 dB
+  ok 1 in, 2 out: -16.8 dB
+  ok 1 in, 2 out, side-chain: -16.8 dB
+  ok 2 in, 2 out: -16.8 dB
+  ok 2 in, 2 out, side-chain: -16.8 dB
+[dpf] createNextWindow 900 650 1.000000
+  window 900 x 650
+  drawn by Apple Software Renderer, OpenGL 2.1 APPLE-21.1.1, 900x650
+  picture runs from 3 to 255
+  closed cleanly
+EVERYTHING PASSED
