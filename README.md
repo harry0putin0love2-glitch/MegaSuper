@@ -3,11 +3,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/harry0putin0love2-glitch/MegaSuper/releases/latest"><img src="images/download-windows.png" alt="Download for Windows, free, 1.2 GB" width="340"></a>
+  <a href="https://github.com/harry0putin0love2-glitch/MegaSuper/releases/download/v1.6/MegaSuper.2.zip"><img src="images/download-windows.png" alt="Download for Windows, free, 1.2 GB" width="340"></a>
   <a href="https://github.com/harry0putin0love2-glitch/MegaSuper/releases/download/v1.6/MegaSuper.for.Mac.zip"><img src="images/download-mac.png" alt="Download for Mac, free, for Logic Pro and more" width="340"></a>
 </p>
 
-<p align="center"><b>Windows:</b> on the download page, pick <b>MegaSuper.2.zip</b>. Skip "Source code", there are no plugins in that one.<br><b>Mac:</b> the button starts the download. You also need the Windows ZIP, because the sounds are in it. <a href="#mac">Steps are here</a>.</p>
+<p align="center">The buttons start the download. <b>On Mac</b> you need both, because the sounds are in the Windows ZIP. <a href="#mac">Steps are here</a>.</p>
 
 <p align="center">
   <a href="#windows"><b>Install on Windows</b></a> &nbsp;·&nbsp;
@@ -61,7 +61,7 @@ For FL Studio and other programs that load VST3 on Windows, and for Logic Pro, G
 
 You need 64-bit Windows. Have about 4 GB free while you install. Afterwards you can delete the ZIP and the unzipped folder, and it takes up 1.2 GB.
 
-1. [Download the MegaSuper ZIP](https://github.com/harry0putin0love2-glitch/MegaSuper/releases/latest) and unzip all of it.
+1. [Download the MegaSuper ZIP](https://github.com/harry0putin0love2-glitch/MegaSuper/releases/download/v1.6/MegaSuper.2.zip) and unzip all of it.
 2. Close your music program.
 3. Double-click **Install everything** and say yes when Windows asks.
 4. Open your music program and scan for plugins. In FL Studio: **Options > Manage plugins > Find installed plugins**.
