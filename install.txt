@@ -1,0 +1,31 @@
+1 of 3  Copying Megasynth, about 1.1 GB. Give it a minute.
+6 File(s) copied
+2 of 3  Copying Soul Thief.
+1 File(s) copied
+3 of 3  Copying the 12 Neon Crypt effects.
+13 File(s) copied
+
+All done. Now open FL Studio, go to Options, Manage plugins,
+and click Find installed plugins.
+
+Press any key to continue . . . 
+exit 141
+/c/Program Files/Common Files/VST3
+/c/Program Files/Common Files/VST3/Megasynth.vst3
+/c/Program Files/Common Files/VST3/Megasynth.vst3/Contents
+/c/Program Files/Common Files/VST3/Neon Crypt
+/c/Program Files/Common Files/VST3/Neon Crypt/Aegis Limiter.vst3
+/c/Program Files/Common Files/VST3/Neon Crypt/Cathedral Reverb.vst3
+/c/Program Files/Common Files/VST3/Neon Crypt/Clarion Clarity.vst3
+/c/Program Files/Common Files/VST3/Neon Crypt/Covenant Bus Comp.vst3
+/c/Program Files/Common Files/VST3/Neon Crypt/Forge Saturator.vst3
+/c/Program Files/Common Files/VST3/Neon Crypt/Hydra Multiband.vst3
+/c/Program Files/Common Files/VST3/Neon Crypt/Moongate Filter.vst3
+/c/Program Files/Common Files/VST3/Neon Crypt/README.txt
+/c/Program Files/Common Files/VST3/Neon Crypt/Relic Retro.vst3
+/c/Program Files/Common Files/VST3/Neon Crypt/Serpent De-Esser.vst3
+/c/Program Files/Common Files/VST3/Neon Crypt/Sigil EQ.vst3
+/c/Program Files/Common Files/VST3/Neon Crypt/Siren Tune.vst3
+/c/Program Files/Common Files/VST3/Neon Crypt/Wraith Echo.vst3
+/c/Program Files/Common Files/VST3/Soul Thief.vst3
+/c/Program Files/Common Files/VST3/Soul Thief.vst3/Contents

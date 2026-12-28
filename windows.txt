@@ -1,0 +1,14 @@
+exit 0 Megasynth.vst3 SUCCESS 
+exit 0 Aegis Limiter.vst3 SUCCESS 
+exit 0 Cathedral Reverb.vst3 SUCCESS 
+exit 0 Clarion Clarity.vst3 SUCCESS 
+exit 0 Covenant Bus Comp.vst3 SUCCESS 
+exit 0 Forge Saturator.vst3 SUCCESS 
+exit 0 Hydra Multiband.vst3 SUCCESS 
+exit 0 Moongate Filter.vst3 SUCCESS 
+exit 0 Relic Retro.vst3 SUCCESS 
+exit 0 Serpent De-Esser.vst3 SUCCESS 
+exit 0 Sigil EQ.vst3 SUCCESS 
+exit 0 Siren Tune.vst3 SUCCESS 
+exit 0 Wraith Echo.vst3 SUCCESS 
+exit 0 Soul Thief.vst3 SUCCESS 
