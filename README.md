@@ -4,14 +4,14 @@
 
 <p align="center">
   <a href="https://github.com/harry0putin0love2-glitch/MegaSuper/releases/latest"><img src="images/download-windows.png" alt="Download for Windows, free, 1.2 GB" width="340"></a>
-  <a href="#mac"><img src="images/mac-status.png" alt="Mac: not out yet, a Logic Pro version is in the works" width="340"></a>
+  <a href="https://github.com/harry0putin0love2-glitch/MegaSuper/releases/download/v1.6/MegaSuper.for.Mac.zip"><img src="images/download-mac.png" alt="Download for Mac, free, for Logic Pro and more" width="340"></a>
 </p>
 
-<p align="center">On the download page, pick <b>MegaSuper</b> (the ZIP). Skip "Source code", there are no plugins in that one.</p>
+<p align="center"><b>Windows:</b> on the download page, pick <b>MegaSuper.2.zip</b>. Skip "Source code", there are no plugins in that one.<br><b>Mac:</b> the button starts the download. You also need the Windows ZIP, because the sounds are in it. <a href="#mac">Steps are here</a>.</p>
 
 <p align="center">
-  <a href="#install"><b>Install</b></a> &nbsp;·&nbsp;
-  <a href="#mac"><b>Mac</b></a> &nbsp;·&nbsp;
+  <a href="#windows"><b>Install on Windows</b></a> &nbsp;·&nbsp;
+  <a href="#mac"><b>Install on Mac</b></a> &nbsp;·&nbsp;
   <a href="#megasynth"><b>Megasynth</b></a> &nbsp;·&nbsp;
   <a href="#soul-thief"><b>Soul Thief</b></a> &nbsp;·&nbsp;
   <a href="#neon-crypt"><b>Neon Crypt</b></a> &nbsp;·&nbsp;
@@ -20,7 +20,7 @@
 
 ## Free plugins for your music
 
-Made for FL Studio, and for other Windows programs that load VST3. No account, no trial, no network code.
+For FL Studio and other programs that load VST3 on Windows, and for Logic Pro, GarageBand and VST3 programs on Mac. No account, no trial, no network code.
 
 | Plugin | What it is |
 |---|---|
@@ -57,6 +57,8 @@ Made for FL Studio, and for other Windows programs that load VST3. No account, n
 
 ## Install
 
+### Windows
+
 You need 64-bit Windows. Have about 4 GB free while you install. Afterwards you can delete the ZIP and the unzipped folder, and it takes up 1.2 GB.
 
 1. [Download the MegaSuper ZIP](https://github.com/harry0putin0love2-glitch/MegaSuper/releases/latest) and unzip all of it.
@@ -66,11 +68,18 @@ You need 64-bit Windows. Have about 4 GB free while you install. Afterwards you 
 
 To update, do the same again. Your own saved sounds stay where they are.
 
-## Mac
+### Mac
 
-**There is no Mac download yet.** A version for Logic Pro is being made. When it is ready, it will be on the [download page](https://github.com/harry0putin0love2-glitch/MegaSuper/releases/latest), next to the Windows one.
+You need macOS 11 or later, with an Apple chip or an Intel chip. All 14 plugins come as Audio Units (for Logic Pro and GarageBand) and as VST3. Have about 4 GB free while you install.
 
-Want to know when it's out? At the top of this page, press **Watch**, then **Custom**, then **Releases**. GitHub will tell you.
+1. Download [MegaSuper for Mac](https://github.com/harry0putin0love2-glitch/MegaSuper/releases/download/v1.6/MegaSuper.for.Mac.zip) and [the Windows ZIP](https://github.com/harry0putin0love2-glitch/MegaSuper/releases/download/v1.6/MegaSuper.2.zip). The Mac one has the plugins, the Windows one has the sounds. Keep both in **Downloads** and unzip both.
+2. Open **Terminal** (press Cmd + Space and type Terminal). Type `bash` and a space.
+3. Drag the file **install.sh** from the "MegaSuper for Mac" folder into the Terminal window and press Enter. Wait until it says **Done**.
+4. Open Logic Pro. Megasynth and Soul Thief are under **Instrument > AU Instruments > Mega**. The effects are under **Audio FX > Audio Units > Neon Crypt**.
+
+Why Terminal? These plugins are free and have no paid Apple certificate, so macOS would block them. The script copies the files into your own Library folder and lifts that block for these plugins only.
+
+The Mac version is new. It passes Apple's own plugin check, the same one Logic Pro uses, on an Intel Mac with macOS 26. It has not been tried on a Mac with an Apple chip or inside Logic Pro itself yet, so reports are very welcome. If something looks or sounds wrong, please [tell me](https://github.com/harry0putin0love2-glitch/MegaSuper/issues).
 
 ## Help
 
@@ -84,6 +93,18 @@ That is normal for free plugins without a paid certificate. Only download MegaSu
 <summary><b>Megasynth says that recordings are missing</b></summary>
 <br>
 Unzip the whole download first and keep the folders together, then run <b>Install everything</b> again.
+</details>
+
+<details>
+<summary><b>The plugins don't show up in Logic Pro</b></summary>
+<br>
+Close Logic Pro and open it again. If they are still missing, open <b>Logic Pro > Settings > Plug-in Manager</b>, find Mega and Neon Crypt, and press <b>Reset & Rescan Selection</b>.
+</details>
+
+<details>
+<summary><b>On Mac it says that sound library files were not found</b></summary>
+<br>
+The sounds are in the big Windows ZIP. Unzip it in <b>Downloads</b>, then run <b>install.sh</b> again.
 </details>
 
 Found a bug, or missing a sound? [Tell me here](https://github.com/harry0putin0love2-glitch/MegaSuper/issues).
