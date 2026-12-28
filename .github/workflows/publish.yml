@@ -1,0 +1,14 @@
+name: Put the Mac version on the release
+on: { push: { branches: [mac-publish] } }
+permissions: { contents: write }
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env: { GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}" }
+    steps:
+      - run: |
+          curl -fsSL -o MegaSuper.for.Mac.zip "https://github.com/$GITHUB_REPOSITORY/raw/2a2befa3f01d051c62a7981388582cd33f904f06/MegaSuper.for.Mac.zip"
+          echo "1620a4acdf51d7db08934f7fc8c985eadd18fa19a3cadebb4007d573a77c4946  MegaSuper.for.Mac.zip" | sha256sum -c
+          gh release upload v1.6 MegaSuper.for.Mac.zip --clobber
+          gh release view v1.6 --json body --jq .body > body.md
+          grep -q "MegaSuper.for.Mac.zip" body.md || { printf '\n\n## Mac\n\nNew: **MegaSuper.for.Mac.zip** has all 14 plugins as Audio Units (Logic Pro, GarageBand) and VST3, for Apple and Intel chips. You also need MegaSuper.2.zip, because the sounds are in it. [Install steps](https://github.com/%s#mac)\n' "$GITHUB_REPOSITORY" >> body.md; gh release edit v1.6 --notes-file body.md; }
