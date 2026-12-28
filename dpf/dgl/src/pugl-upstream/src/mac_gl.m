@@ -70,6 +70,13 @@ ensureHint(PuglView* const view, const PuglViewHint hint, const int value)
   NSOpenGLPixelFormat* pixelFormat =
     [[NSOpenGLPixelFormat alloc] initWithAttributes:pixelAttribs];
 
+  if (!pixelFormat) { // no graphics chip on offer (virtual Macs): draw in software instead of showing an empty window
+    const NSOpenGLPixelFormatAttribute plain[] = {
+      NSOpenGLPFADoubleBuffer, NSOpenGLPFAOpenGLProfile, profile, NSOpenGLPFAColorSize, 24,
+      NSOpenGLPFAStencilSize, (unsigned)puglview->hints[PUGL_STENCIL_BITS], 0};
+    pixelFormat = [[NSOpenGLPixelFormat alloc] initWithAttributes:plain];
+  }
+
   if (pixelFormat) {
     self = [super initWithFrame:frame pixelFormat:pixelFormat];
     [pixelFormat release];

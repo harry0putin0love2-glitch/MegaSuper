@@ -215,8 +215,21 @@ static inline constexpr T d_max(const T a, const T b) { return a > b ? a : b; }
 
 // --------------------------------------------------------------------------------------------------------------------
 
+#ifdef DISTRHO_PLUGIN_AU_FLEX
+/* The plugin itself always works in stereo, optionally with a stereo side-chain on inputs 3 and 4.
+ * Towards the host this offers mono and stereo tracks, and the side-chain as a second input bus. */
+static constexpr const uint32_t kFlexBuses = DISTRHO_PLUGIN_NUM_INPUTS / 2;
+#define AU_INPUT_ELEMENT_OK(scope, elem) ((elem) == 0 || ((scope) == kAudioUnitScope_Input && (elem) < kFlexBuses))
+#else
+#define AU_INPUT_ELEMENT_OK(scope, elem) ((elem) == 0)
+#endif
+
 static constexpr const AUChannelInfo kChannelInfo[] = {
+   #ifdef DISTRHO_PLUGIN_AU_FLEX
+    { 2, 2 }, { 1, 1 }, { 1, 2 },
+   #else
     { DISTRHO_PLUGIN_NUM_INPUTS, DISTRHO_PLUGIN_NUM_OUTPUTS },
+   #endif
    #ifdef DISTRHO_PLUGIN_EXTRA_IO
     DISTRHO_PLUGIN_EXTRA_IO
    #endif
@@ -478,6 +491,12 @@ public:
             return kAudioUnitErr_FormatNotSupported;
        #endif
 
+       #ifdef DISTRHO_PLUGIN_AU_FLEX
+        if (fFlex[0].channels == 2 && fFlexOutputs == 1)
+            return kAudioUnitErr_FormatNotSupported;
+        fFlexMemory.assign(static_cast<size_t>(fPlugin.getBufferSize()) * 6, 0.f);
+       #endif
+
        #if DISTRHO_PLUGIN_NUM_INPUTS + DISTRHO_PLUGIN_NUM_OUTPUTS != 0
         if (! reallocAudioBufferList(true))
             return kAudio_ParamError;
@@ -526,7 +545,7 @@ public:
 
         case kAudioUnitProperty_MakeConnection:
             DISTRHO_SAFE_ASSERT_UINT_RETURN(inScope == kAudioUnitScope_Input, inScope, kAudioUnitErr_InvalidScope);
-            DISTRHO_SAFE_ASSERT_UINT_RETURN(inElement == 0, inElement, kAudioUnitErr_InvalidElement);
+            DISTRHO_SAFE_ASSERT_UINT_RETURN(AU_INPUT_ELEMENT_OK(inScope, inElement), inElement, kAudioUnitErr_InvalidElement);
            #if DISTRHO_PLUGIN_NUM_INPUTS != 0
             outDataSize = sizeof(AudioUnitConnection);
             outWritable = true;
@@ -536,7 +555,7 @@ public:
            #endif
 
         case kAudioUnitProperty_SampleRate:
-            DISTRHO_SAFE_ASSERT_UINT_RETURN(inElement == 0, inElement, kAudioUnitErr_InvalidElement);
+            DISTRHO_SAFE_ASSERT_UINT_RETURN(AU_INPUT_ELEMENT_OK(inScope, inElement), inElement, kAudioUnitErr_InvalidElement);
            #if DISTRHO_PLUGIN_NUM_INPUTS != 0
             if (inScope == kAudioUnitScope_Input)
             {
@@ -577,7 +596,7 @@ public:
        #endif
 
         case kAudioUnitProperty_StreamFormat:
-            DISTRHO_SAFE_ASSERT_UINT_RETURN(inElement == 0, inElement, kAudioUnitErr_InvalidElement);
+            DISTRHO_SAFE_ASSERT_UINT_RETURN(AU_INPUT_ELEMENT_OK(inScope, inElement), inElement, kAudioUnitErr_InvalidElement);
            #if DISTRHO_PLUGIN_NUM_INPUTS != 0
             if (inScope == kAudioUnitScope_Input)
             {
@@ -647,7 +666,7 @@ public:
 
         case kAudioUnitProperty_SetRenderCallback:
             DISTRHO_SAFE_ASSERT_UINT_RETURN(inScope == kAudioUnitScope_Input, inScope, kAudioUnitErr_InvalidScope);
-            DISTRHO_SAFE_ASSERT_UINT_RETURN(inElement == 0, inElement, kAudioUnitErr_InvalidElement);
+            DISTRHO_SAFE_ASSERT_UINT_RETURN(AU_INPUT_ELEMENT_OK(inScope, inElement), inElement, kAudioUnitErr_InvalidElement);
            #if DISTRHO_PLUGIN_NUM_INPUTS != 0
             outDataSize = sizeof(AURenderCallbackStruct);
             outWritable = true;
@@ -952,13 +971,15 @@ public:
                 AudioStreamBasicDescription* const desc = static_cast<AudioStreamBasicDescription*>(outData);
                 std::memset(desc, 0, sizeof(*desc));
 
-                if (inElement != 0)
+                if (! AU_INPUT_ELEMENT_OK(inScope, inElement))
                     return kAudioUnitErr_InvalidElement;
 
                #if DISTRHO_PLUGIN_NUM_INPUTS != 0
                 if (inScope == kAudioUnitScope_Input)
                 {
-                   #ifdef DISTRHO_PLUGIN_EXTRA_IO
+                   #if defined(DISTRHO_PLUGIN_AU_FLEX)
+                    desc->mChannelsPerFrame = fFlex[inElement].channels;
+                   #elif defined(DISTRHO_PLUGIN_EXTRA_IO)
                     desc->mChannelsPerFrame = fNumInputs;
                    #else
                     desc->mChannelsPerFrame = DISTRHO_PLUGIN_NUM_INPUTS;
@@ -969,7 +990,9 @@ public:
                #if DISTRHO_PLUGIN_NUM_OUTPUTS != 0
                 if (inScope == kAudioUnitScope_Output)
                 {
-                   #ifdef DISTRHO_PLUGIN_EXTRA_IO
+                   #if defined(DISTRHO_PLUGIN_AU_FLEX)
+                    desc->mChannelsPerFrame = fFlexOutputs;
+                   #elif defined(DISTRHO_PLUGIN_EXTRA_IO)
                     desc->mChannelsPerFrame = fNumOutputs;
                    #else
                     desc->mChannelsPerFrame = DISTRHO_PLUGIN_NUM_OUTPUTS;
@@ -998,7 +1021,11 @@ public:
                 *static_cast<UInt32*>(outData) = 1;
                 break;
             case kAudioUnitScope_Input:
+               #ifdef DISTRHO_PLUGIN_AU_FLEX
+                *static_cast<UInt32*>(outData) = kFlexBuses;
+               #else
                 *static_cast<UInt32*>(outData) = DISTRHO_PLUGIN_NUM_INPUTS != 0 ? 1 : 0;
+               #endif
                 break;
             case kAudioUnitScope_Output:
                 *static_cast<UInt32*>(outData) = DISTRHO_PLUGIN_NUM_OUTPUTS != 0 ? 1 : 0;
@@ -1034,7 +1061,11 @@ public:
 
        #if DISTRHO_PLUGIN_NUM_INPUTS != 0
         case kAudioUnitProperty_SetRenderCallback:
+           #ifdef DISTRHO_PLUGIN_AU_FLEX
+            std::memcpy(outData, &fFlex[inElement].callback, sizeof(AURenderCallbackStruct));
+           #else
             std::memcpy(outData, &fInputRenderCallback, sizeof(AURenderCallbackStruct));
+           #endif
             return noErr;
        #endif
 
@@ -1212,7 +1243,7 @@ public:
 
         case kAudioUnitProperty_MakeConnection:
             DISTRHO_SAFE_ASSERT_UINT_RETURN(inScope == kAudioUnitScope_Input, inScope, kAudioUnitErr_InvalidScope);
-            DISTRHO_SAFE_ASSERT_UINT_RETURN(inElement == 0, inElement, kAudioUnitErr_InvalidElement);
+            DISTRHO_SAFE_ASSERT_UINT_RETURN(AU_INPUT_ELEMENT_OK(inScope, inElement), inElement, kAudioUnitErr_InvalidElement);
             DISTRHO_SAFE_ASSERT_UINT_RETURN(inDataSize == sizeof(AudioUnitConnection), inDataSize, kAudioUnitErr_InvalidPropertyValue);
            #if DISTRHO_PLUGIN_NUM_INPUTS != 0
             {
@@ -1222,6 +1253,9 @@ public:
                 {
                     fInputConnectionBus = 0;
                     fInputConnectionUnit = nullptr;
+                   #ifdef DISTRHO_PLUGIN_AU_FLEX
+                    fFlex[inElement].unit = nullptr;
+                   #endif
                     return noErr;
                 }
 
@@ -1246,7 +1280,14 @@ public:
                                                desc.mFramesPerPacket, kAudioUnitErr_FormatNotSupported);
                 DISTRHO_SAFE_ASSERT_INT_RETURN(desc.mFormatFlags == kWantedAudioFormat,
                                                desc.mFormatFlags, kAudioUnitErr_FormatNotSupported);
-               #ifdef DISTRHO_PLUGIN_EXTRA_IO
+               #if defined(DISTRHO_PLUGIN_AU_FLEX)
+                DISTRHO_SAFE_ASSERT_UINT_RETURN(desc.mChannelsPerFrame == 1 || desc.mChannelsPerFrame == 2,
+                                                desc.mChannelsPerFrame, kAudioUnitErr_FormatNotSupported);
+                fFlex[inElement].channels = desc.mChannelsPerFrame;
+                fFlex[inElement].unit = conn.sourceAudioUnit;
+                fFlex[inElement].bus = conn.sourceOutputNumber;
+                fFlex[inElement].callback.inputProc = nullptr;
+               #elif defined(DISTRHO_PLUGIN_EXTRA_IO)
                 DISTRHO_SAFE_ASSERT_UINT_RETURN(desc.mChannelsPerFrame == fNumInputs,
                                                 desc.mChannelsPerFrame, kAudioUnitErr_FormatNotSupported);
                #else
@@ -1270,13 +1311,17 @@ public:
            #else
             DISTRHO_SAFE_ASSERT_UINT_RETURN(inScope == kAudioUnitScope_Input, inScope, kAudioUnitErr_InvalidScope);
            #endif
-            DISTRHO_SAFE_ASSERT_UINT_RETURN(inElement == 0, inElement, kAudioUnitErr_InvalidElement);
+            DISTRHO_SAFE_ASSERT_UINT_RETURN(AU_INPUT_ELEMENT_OK(inScope, inElement), inElement, kAudioUnitErr_InvalidElement);
             DISTRHO_SAFE_ASSERT_UINT_RETURN(inDataSize == sizeof(Float64), inDataSize, kAudioUnitErr_InvalidPropertyValue);
             {
                #if DISTRHO_PLUGIN_NUM_INPUTS != 0 || DISTRHO_PLUGIN_NUM_OUTPUTS != 0
                 const Float64 sampleRate = *static_cast<const Float64*>(inData);
                #endif
 
+               #ifdef DISTRHO_PLUGIN_AU_FLEX
+                if (inElement != 0)
+                    return noErr;
+               #endif
                #if DISTRHO_PLUGIN_NUM_INPUTS != 0
                 if (inScope == kAudioUnitScope_Input)
                 {
@@ -1329,7 +1374,7 @@ public:
            #else
             DISTRHO_SAFE_ASSERT_UINT_RETURN(inScope == kAudioUnitScope_Input, inScope, kAudioUnitErr_InvalidScope);
            #endif
-            DISTRHO_SAFE_ASSERT_UINT_RETURN(inElement == 0, inElement, kAudioUnitErr_InvalidElement);
+            DISTRHO_SAFE_ASSERT_UINT_RETURN(AU_INPUT_ELEMENT_OK(inScope, inElement), inElement, kAudioUnitErr_InvalidElement);
             DISTRHO_SAFE_ASSERT_UINT_RETURN(inDataSize == sizeof(AudioStreamBasicDescription), inDataSize, kAudioUnitErr_InvalidPropertyValue);
             {
                 const AudioStreamBasicDescription* const desc = static_cast<const AudioStreamBasicDescription*>(inData);
@@ -1347,7 +1392,20 @@ public:
                 if (desc->mFormatFlags != kWantedAudioFormat)
                     return kAudioUnitErr_FormatNotSupported;
 
-               #ifndef DISTRHO_PLUGIN_EXTRA_IO
+               #ifdef DISTRHO_PLUGIN_AU_FLEX
+                if (desc->mChannelsPerFrame != 1 && desc->mChannelsPerFrame != 2)
+                    return kAudioUnitErr_FormatNotSupported;
+                {
+                    uint32_t& channels(inScope == kAudioUnitScope_Input ? fFlex[inElement].channels : fFlexOutputs);
+                    if (channels != desc->mChannelsPerFrame)
+                    {
+                        channels = desc->mChannelsPerFrame;
+                        notifyPropertyListeners(inProp, inScope, inElement);
+                    }
+                }
+                if (inElement != 0)
+                    return noErr;
+               #elif !defined(DISTRHO_PLUGIN_EXTRA_IO)
                 if (desc->mChannelsPerFrame != (inScope == kAudioUnitScope_Input ? DISTRHO_PLUGIN_NUM_INPUTS
                                                                                  : DISTRHO_PLUGIN_NUM_OUTPUTS))
                     return kAudioUnitErr_FormatNotSupported;
@@ -1477,10 +1535,15 @@ public:
 
         case kAudioUnitProperty_SetRenderCallback:
             DISTRHO_SAFE_ASSERT_UINT_RETURN(inScope == kAudioUnitScope_Input, inScope, kAudioUnitErr_InvalidScope);
-            DISTRHO_SAFE_ASSERT_UINT_RETURN(inElement == 0, inElement, kAudioUnitErr_InvalidElement);
+            DISTRHO_SAFE_ASSERT_UINT_RETURN(AU_INPUT_ELEMENT_OK(inScope, inElement), inElement, kAudioUnitErr_InvalidElement);
             DISTRHO_SAFE_ASSERT_UINT_RETURN(inDataSize == sizeof(AURenderCallbackStruct), inDataSize, kAudioUnitErr_InvalidPropertyValue);
            #if DISTRHO_PLUGIN_NUM_INPUTS != 0
+           #ifdef DISTRHO_PLUGIN_AU_FLEX
+            std::memcpy(&fFlex[inElement].callback, inData, sizeof(AURenderCallbackStruct));
+            fFlex[inElement].unit = nullptr;
+           #else
             std::memcpy(&fInputRenderCallback, inData, sizeof(AURenderCallbackStruct));
+           #endif
             return noErr;
            #else
             return kAudioUnitErr_PropertyNotInUse;
@@ -1885,7 +1948,12 @@ public:
             DISTRHO_SAFE_ASSERT_RETURN(fPlugin.isActive(), kAudio_ParamError);
             DISTRHO_SAFE_ASSERT_UINT_RETURN(inBusNumber == 0, inBusNumber, kAudioUnitErr_InvalidElement);
            #if DISTRHO_PLUGIN_NUM_INPUTS + DISTRHO_PLUGIN_NUM_OUTPUTS != 0
-            DISTRHO_SAFE_ASSERT_UINT_RETURN(ioData->mNumberBuffers == fAudioBufferList->mNumberBuffers,
+           #ifdef DISTRHO_PLUGIN_AU_FLEX
+            const uint32_t wantedBuffers = fFlexOutputs;
+           #else
+            const uint32_t wantedBuffers = fAudioBufferList->mNumberBuffers;
+           #endif
+            DISTRHO_SAFE_ASSERT_UINT_RETURN(ioData->mNumberBuffers == wantedBuffers,
                                             ioData->mNumberBuffers, kAudio_ParamError);
            #else
             DISTRHO_SAFE_ASSERT_UINT_RETURN(ioData->mNumberBuffers == 0, ioData->mNumberBuffers, kAudio_ParamError);
@@ -1909,6 +1977,38 @@ public:
            #endif
         }
 
+     #ifdef DISTRHO_PLUGIN_AU_FLEX
+        const size_t stride = fFlexMemory.size() / 6;
+        const float* inputs[DISTRHO_PLUGIN_NUM_INPUTS];
+        float* outputs[2];
+
+        for (uint32_t b = 0; b < kFlexBuses; ++b)
+        {
+            float* const left = fFlexMemory.data() + stride * (b * 2);
+            float* const right = left + stride;
+            const OSStatus err = pullFlexInput(b, left, right, inFramesToProcess, inTimeStamp);
+
+            // a side-chain that delivers nothing counts as silence, only the main input can fail
+            if (err != noErr && b == 0)
+            {
+                setLastRenderError(err);
+                return err;
+            }
+
+            inputs[b * 2] = left;
+            inputs[b * 2 + 1] = right;
+        }
+
+        for (uint32_t i = 0; i < 2; ++i)
+        {
+            float* const own = fFlexMemory.data() + stride * (4 + i);
+
+            if (i < fFlexOutputs && ioData->mBuffers[i].mData == nullptr)
+                ioData->mBuffers[i].mData = own;
+
+            outputs[i] = fFlexOutputs == 2 ? static_cast<float*>(ioData->mBuffers[i].mData) : own;
+        }
+     #else
       #if DISTRHO_PLUGIN_NUM_INPUTS != 0
        #ifdef DISTRHO_PLUGIN_EXTRA_IO
         const uint32_t numInputs = fNumInputs;
@@ -2060,6 +2160,7 @@ public:
             }
            #endif
         }
+     #endif // DISTRHO_PLUGIN_AU_FLEX
 
         if (fUsingRenderListeners)
         {
@@ -2068,6 +2169,16 @@ public:
         }
 
         run(inputs, outputs, inFramesToProcess, inTimeStamp);
+
+       #ifdef DISTRHO_PLUGIN_AU_FLEX
+        if (fFlexOutputs == 1)
+        {
+            float* const mono = static_cast<float*>(ioData->mBuffers[0].mData);
+
+            for (UInt32 i = 0; i < inFramesToProcess; ++i)
+                mono[i] = 0.5f * (outputs[0][i] + outputs[1][i]);
+        }
+       #endif
 
         if (fUsingRenderListeners)
         {
@@ -2208,6 +2319,63 @@ private:
     AudioBufferList* fAudioBufferList;
    #endif
     bool fUsingRenderListeners;
+
+  #ifdef DISTRHO_PLUGIN_AU_FLEX
+    struct FlexBus {
+        uint32_t channels = 2;
+        AudioUnit unit = nullptr;
+        UInt32 bus = 0;
+        AURenderCallbackStruct callback = {};
+    } fFlex[kFlexBuses];
+    uint32_t fFlexOutputs = 2;
+    std::vector<float> fFlexMemory;
+
+    OSStatus pullFlexInput(const uint32_t index, float* const left, float* const right,
+                           const UInt32 frames, const AudioTimeStamp* const timeStamp)
+    {
+        FlexBus& bus(fFlex[index]);
+        const uint32_t bytes = sizeof(float) * frames;
+        OSStatus err = noErr;
+
+        std::memset(left, 0, bytes);
+        std::memset(right, 0, bytes);
+
+        if (bus.unit != nullptr || bus.callback.inputProc != nullptr)
+        {
+            struct { AudioBufferList list; AudioBuffer second; } abl;
+            abl.list.mNumberBuffers = bus.channels;
+            abl.list.mBuffers[0].mNumberChannels = 1;
+            abl.list.mBuffers[0].mDataByteSize = bytes;
+            abl.list.mBuffers[0].mData = left;
+            abl.second.mNumberChannels = 1;
+            abl.second.mDataByteSize = bytes;
+            abl.second.mData = right;
+
+            AudioUnitRenderActionFlags flags = 0;
+            err = bus.unit != nullptr
+                ? AudioUnitRender(bus.unit, &flags, timeStamp, bus.bus, frames, &abl.list)
+                : bus.callback.inputProc(bus.callback.inputProcRefCon, &flags, timeStamp, index, frames, &abl.list);
+
+            if (err != noErr)
+            {
+                std::memset(left, 0, bytes);
+                std::memset(right, 0, bytes);
+                return err;
+            }
+
+            // the source may hand back its own memory instead of filling ours
+            if (abl.list.mBuffers[0].mData != left && abl.list.mBuffers[0].mData != nullptr)
+                std::memcpy(left, abl.list.mBuffers[0].mData, bytes);
+            if (bus.channels == 2 && abl.second.mData != right && abl.second.mData != nullptr)
+                std::memcpy(right, abl.second.mData, bytes);
+        }
+
+        if (bus.channels == 1)
+            std::memcpy(right, left, bytes);
+
+        return err;
+    }
+  #endif
 
     // Caching
     const uint32_t fParameterCount;
