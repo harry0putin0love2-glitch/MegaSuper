@@ -1,14 +1,21 @@
-name: Put the Mac version on the release
+name: Try the Windows download
 on: { push: { branches: [mac-publish] } }
 permissions: { contents: write }
 jobs:
-  publish:
-    runs-on: ubuntu-latest
-    env: { GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}" }
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    defaults: { run: { shell: bash } }
+    env: { GH_TOKEN: "${{ github.token }}" }
     steps:
       - run: |
-          curl -fsSL -o MegaSuper.for.Mac.zip "https://github.com/$GITHUB_REPOSITORY/raw/2a2befa3f01d051c62a7981388582cd33f904f06/MegaSuper.for.Mac.zip"
-          echo "1620a4acdf51d7db08934f7fc8c985eadd18fa19a3cadebb4007d573a77c4946  MegaSuper.for.Mac.zip" | sha256sum -c
-          gh release upload v1.6 MegaSuper.for.Mac.zip --clobber
-          gh release view v1.6 --json body --jq .body > body.md
-          grep -q "MegaSuper.for.Mac.zip" body.md || { printf '\n\n## Mac\n\nNew: **MegaSuper.for.Mac.zip** has all 14 plugins as Audio Units (Logic Pro, GarageBand) and VST3, for Apple and Intel chips. You also need MegaSuper.2.zip, because the sounds are in it. [Install steps](https://github.com/%s#mac)\n' "$GITHUB_REPOSITORY" >> body.md; gh release edit v1.6 --notes-file body.md; }
+          mkdir -p dl res; cd dl; gh release download v1.6 -R "$GITHUB_REPOSITORY" -p "MegaSuper.2.zip"; 7z x -y MegaSuper.2.zip > /dev/null; ls MegaSuper
+      - run: |
+          cd dl/MegaSuper; (yes "" | head -50 | timeout 300 cmd //c "Install everything.bat") > ../../res/install.txt 2>&1 || echo "exit $?" >> ../../res/install.txt
+          find "/c/Program Files/Common Files/VST3" -maxdepth 2 >> ../../res/install.txt; cat ../../res/install.txt
+      - run: |
+          gh release download -R Tracktion/pluginval -p "pluginval_Windows.zip"; 7z x -y pluginval_Windows.zip > /dev/null
+          find "/c/Program Files/Common Files/VST3" -maxdepth 3 -name "*.vst3" -type d | while read -r v; do timeout 400 ./pluginval.exe --strictness-level 8 --skip-gui-tests --timeout-ms 300000 --validate "$(cygpath -w "$v")" > log.txt 2>&1 < /dev/null; echo "exit $? $(basename "$v") $(grep -E 'SUCCESS|FAILURE|!!!' log.txt | tr -d '\r' | tail -3 | tr '\n' ' ')" | tee -a res/windows.txt; done
+      - if: always()
+        run: |
+          cd res; git init -qb results-windows; git add -A; git -c user.name=MegaSuper -c user.email=megasuper@users.noreply.github.com commit -qm "Windows results"; git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" results-windows
